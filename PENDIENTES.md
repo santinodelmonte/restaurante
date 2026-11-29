@@ -28,8 +28,12 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       mousse de chocolate (sin café ni licor: ópera y selva negra no). La
       carta de los chicos muestra esos también. Revisar la lista con el local.
 - [x] **Fotos, primera tanda:** las 31 fotos marcadas ✅ en el Drive de Aura,
-      cargadas con `docs/fotos.py`. Eran verticales: se recortaron a 4:3
-      (los postres y la ensalada de salmón centrados a mano en el plato).
+      cargadas con `docs/fotos.py`. Eran verticales: se recortaron a 4:3.
+- [x] **Recortes revisados uno por uno** contra los originales: el recorte
+      al centro perdía el plato en varias (la Burger Bo Fomento quedaba con
+      la base cortada y medio cuadro de fondo). Cada foto tiene ahora su
+      encuadre en `ENCUADRES` de `docs/fotos.py`, así que volver a cargarlas
+      da el mismo resultado.
 - [ ] **Fotos en RAW:** Massini, Tarta frutal, Risotto de hongos y Cheesecake
       están en `.cr2` de 25 MB y no se pueden bajar por el conector de Drive.
       Pedir a Aura que las exporte en JPG.

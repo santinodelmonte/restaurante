@@ -584,7 +584,9 @@ que toca a los datos:
 - **Fotos.** Ya está la primera tanda real: 31 fotos de la sesión en el
   local (las marcadas ✅ en el Drive). La de muestra de banco de imágenes
   ya se borró. Faltan las cuatro que quedaron en RAW (ver PENDIENTES). `docs/fotos.py` las carga tal como salen de la cámara
-  (endereza, recorta las verticales, lleva a 1.200 px, comprime a menos de
+  (endereza, recorta las verticales donde está el plato según `ENCUADRES`
+  —el recorte al centro dejaba la Burger Bo Fomento sin base y con medio
+  cuadro de fondo—, lleva a 1.200 px, comprime a menos de
   200 KB, nombra con el id y borra la de muestra), y `img/platos/LEEME.txt`
   es el instructivo.
 

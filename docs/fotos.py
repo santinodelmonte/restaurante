@@ -6,8 +6,9 @@
         img/platos/ no le corresponden a ningún plato o no cumplen el tamaño.
 
     python3 docs/fotos.py cargar CARPETA [--mapa MAPA.csv] [--destino DIR]
-        Toma las fotos tal como salen de la cámara, las endereza, las lleva
-        a 1.200 px de ancho, las comprime a menos de 200 KB y las guarda
+        Toma las fotos tal como salen de la cámara, las endereza, recorta
+        las verticales donde está el plato (ENCUADRES), las lleva a 1.200 px
+        de ancho, las comprime a menos de 200 KB y las guarda
         como img/platos/<id>.jpg. El id sale, en este orden, de:
           1. el mapa (CSV con columnas `archivo` e `id`, ver `planilla`);
           2. el nombre del archivo, si ya es un id de la carta;
@@ -72,6 +73,53 @@ SALIERON = {
     "ojo-champinones", "picana-mostaza", "medallon-lomo", "rack-cordero", "salmon-camarones",
     "helado-2", "lemon-pie", "degustacion-cheesecake", "bombon-ddl", "franui",
     "copa-frutilla", "panqueques-ddl",
+}
+
+
+# El encuadre de cada foto vertical de la sesión, elegido mirando la foto.
+# El recorte al centro de una vertical deja la franja del medio, y en
+# muchas el plato no está ahí: la Burger Bo Fomento perdía la base y el
+# plato y se quedaba con el fondo. Cada entrada dice dónde está el plato:
+#   cy  altura del centro del plato, de 0 (arriba) a 1 (abajo)
+#   z   ancho del recorte sobre el ancho de la foto (1 = todo el ancho;
+#       menos acerca el plato, sin bajar de ~1.100 px)
+#   cx  centro horizontal, de 0 a 1 (sólo importa si z < 1)
+# El recorte sigue siendo 4:3 y, cuando hay lugar, deja el plato al
+# medio, que es lo que después recortan la miniatura (cuadrada) y la
+# ficha (16:10). Una foto nueva sin entrada acá se recorta al centro y se
+# avisa para mirarla.
+ENCUADRES = {
+    "asado-ternera":         (0.60, 1.00, 0.50),
+    "berenjenas-parmeggiana":(0.52, 1.00, 0.50),
+    "brownie":               (0.63, 0.85, 0.52),
+    "burger-bofomento":      (0.70, 0.85, 0.50),
+    "burger-completa":       (0.55, 0.90, 0.42),
+    "chaja":                 (0.61, 0.85, 0.48),
+    "chivito-pan":           (0.64, 0.85, 0.50),
+    "chivito-plato":         (0.40, 1.00, 0.50),
+    "chorizo":               (0.45, 1.00, 0.50),
+    "croquetas-salmon":      (0.56, 0.90, 0.52),
+    "empanadas-asado":       (0.62, 1.00, 0.50),
+    "ensalada-salmon":       (0.595, 1.00, 0.50),
+    "entrana-napo":          (0.50, 1.00, 0.50),
+    "intenso-chocolate":     (0.66, 0.85, 0.50),
+    "key-lima":              (0.64, 0.85, 0.50),
+    "matambrito-pizza":      (0.54, 1.00, 0.50),
+    "mila-cheddar":          (0.50, 1.00, 0.50),
+    "mila-mediterranea":     (0.54, 1.00, 0.50),
+    "mousse-chocolate":      (0.54, 0.90, 0.48),
+    "muslo-pollo":           (0.54, 1.00, 0.50),
+    "papas-cheddar":         (0.45, 1.00, 0.50),
+    "pescado-parmesana":     (0.48, 1.00, 0.50),
+    "pizza-anana":           (0.49, 1.00, 0.50),
+    "provolone":             (0.57, 1.00, 0.50),
+    "pure-papas":            (0.51, 0.90, 0.47),
+    "raviolones-verdura":    (0.48, 1.00, 0.50),
+    "sand-faina":            (0.54, 1.00, 0.50),
+    "sand-jq":               (0.57, 1.00, 0.50),
+    "sorrentinos-jq":        (0.46, 1.00, 0.50),
+    "sorrentinos-salmon":    (0.54, 1.00, 0.50),
+    "tarta-pistachos":       (0.62, 0.85, 0.50),
 }
 
 
@@ -170,7 +218,24 @@ def leer_mapa(ruta):
     return mapa
 
 
-def a_jpeg(origen):
+def recorte(ancho, alto, encuadre=None):
+    """La caja 4:3 (izq, arriba, der, abajo) para una foto vertical.
+
+    Sin encuadre, la franja del centro. Con encuadre (cy, z, cx), una caja
+    de z del ancho centrada en el plato, corrida lo justo para no salirse
+    de la foto."""
+    cy, z, cx = encuadre or (0.5, 1.0, 0.5)
+    w = round(ancho * z)
+    h = round(w * 3 / 4)
+    if h > alto:                       # no debería pasar con una vertical
+        h = alto
+        w = round(h * 4 / 3)
+    izq = min(max(round(ancho * cx - w / 2), 0), ancho - w)
+    arriba = min(max(round(alto * cy - h / 2), 0), alto - h)
+    return izq, arriba, izq + w, arriba + h
+
+
+def a_jpeg(origen, encuadre=None):
     """Abre, endereza según la cámara, lleva a ANCHO y comprime bajo PESO_MAXIMO.
 
     Devuelve (bytes, ancho original, era_vertical, calidad)."""
@@ -179,13 +244,12 @@ def a_jpeg(origen):
         im = ImageOps.exif_transpose(im)
         im = im.convert("RGB")
         ancho_original = im.width
-        # Una vertical se recorta al centro en 4:3 horizontal: la app la
-        # mostraría recortada igual, y así no carga píxeles que nadie ve.
+        # Una vertical se recorta en 4:3 horizontal: la app la mostraría
+        # recortada igual, y así no carga píxeles que nadie ve. Dónde se
+        # recorta lo dice ENCUADRES; sin entrada, al centro.
         vertical = im.height > im.width
         if vertical:
-            alto = round(im.width * 3 / 4)
-            arriba = (im.height - alto) // 2
-            im = im.crop((0, arriba, im.width, arriba + alto))
+            im = im.crop(recorte(im.width, im.height, encuadre))
         # Si a 1.200 px no entra en el peso, se prueba a 1.080, que es el
         # ancho de la imagen que se comparte: más chico ya se notaría.
         for ancho in (ANCHO, 1080):
@@ -230,7 +294,7 @@ def cargar(args):
             avisos.append(f"{f.name} y {usados[pid]} son los dos de «{pid}»: queda la última.")
         usados[pid] = f.name
         try:
-            datos, ancho_original, vertical, calidad = a_jpeg(f)
+            datos, ancho_original, vertical, calidad = a_jpeg(f, ENCUADRES.get(pid))
         except Exception as e:                                   # HEIC sin soporte, archivo roto
             problemas.append(f"{f.name}: no se pudo abrir ({e.__class__.__name__}).")
             continue
@@ -238,8 +302,9 @@ def cargar(args):
         cargadas.append(pid)
         if ancho_original < ANCHO_MINIMO:
             avisos.append(f"{pid}.jpg viene de {ancho_original} px: se va a notar en la imagen compartida.")
-        if vertical:
-            avisos.append(f"{pid}.jpg era vertical: se recortó al centro en horizontal. Mirala.")
+        if vertical and pid not in ENCUADRES:
+            avisos.append(f"{pid}.jpg era vertical y no tiene encuadre: se recortó al centro. "
+                          "Mirala y sumala a ENCUADRES.")
         if len(datos) > PESO_MAXIMO:
             avisos.append(f"{pid}.jpg quedó en {len(datos) // 1024} KB aun con calidad {calidad}.")
 
