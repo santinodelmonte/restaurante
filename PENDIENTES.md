@@ -53,7 +53,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 
 ## 2. Ajustar el motor contra la carta oficial
 
-- [x] **Vino después del plato:** «¿Qué tomás con esto?» aparece en el
+- [x] **Vino después del plato:** «¿Qué te gustaría tomar?» aparece en el
       veredicto sólo si el plato pide vino. El color pedido se respeta.
 - [x] **Entradas definidas a mano:** tabla por plato (`GRUPOS_ENTRADA`).
       Sólo las ensaladas no llevan entrada. Lo que
@@ -75,7 +75,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       pasó del 53% al 96% en el rápido. El destacado, si no sale de plato
       fuerte, va de alternativa.
 - [x] **Carta:** letra nueva del chef (Fraunces), sin dictado de audio,
-      pista de deslizar en «Lo que hay», ícono en la pestaña y el pie de
+      pista de deslizar en «En la carta», ícono en la pestaña y el pie de
       precios sin la frase del viento.
 - [x] **Tito:** las opciones de «lo que más te gusta» apuntan a los tres
       platos reales.
@@ -97,7 +97,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       qué se pide antes de cada plato.
 - [ ] **Banco de preguntas:** hoy son 30 rotativas más los 2 filtros (32);
       la propuesta prometía 35. Decidir si se suman 3 o se aclara.
-- [ ] **Frases** con la voz y el nombre definitivos del genio.
+- [x] **Frases** con la voz y el nombre definitivos del genio.
 - [ ] **Guarniciones:** hoy el chef no las recomienda. Evaluar sugerir una
       guarnición junto a los platos de parrilla, que en la carta van solos.
 
@@ -127,8 +127,11 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 ## 4. Identidad y genio
 
 - [ ] Ajustar la paleta, las tipografías y el sello con Aura, si hay cambios.
-- [ ] Ajustar la cara del genio y la de su ayudante a los nombres y la
-      personalidad definidos.
+- [x] **Don Bo, chef de la casa:** redibujado (gorro plisado, chaqueta
+      cruzada, sin pinzas ni guiño) y voz sobria de chef especialista en
+      cocina a fuego. El texto de la carta, en el mismo tono.
+- [ ] Validar con el local la personalidad nueva de Don Bo y si prefieren
+      que trate de «usted» en vez de tutear.
 - [ ] Rediseñar la tarjeta para compartir junto con Aura.
 - [ ] Diseñar el QR con arte propio para mesa, vidriera y bio de Instagram.
 

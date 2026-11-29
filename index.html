@@ -582,24 +582,22 @@ button{ font:inherit; color:inherit; }
    Sin eso queda un sticker pegado en la pantalla.                    */
 /* el <svg> de afuera no lleva viewBox propio, así que sin relación de
    aspecto explícita height:auto colapsa a cero y no se ve nada */
-.vasco{ color:var(--papel); display:block; flex:none; aspect-ratio:210/240; }
+.vasco{ color:var(--papel); display:block; flex:none; aspect-ratio:210/264; }
 .vasco--grande{ width:min(150px, 36vw); height:auto; }
 .vasco--chico{ width:52px; height:auto; }
 
 /* por defecto no se ve ninguna capa; cada gesto prende las suyas */
 .v-g{ display:none; }
-[data-gesto="saludo"]    :is(.v-ojos-abiertos,      .v-cejas-normal,   .v-boca-suave),
-[data-gesto="pensando"]  :is(.v-ojos-abiertos,      .v-cejas-una,      .v-boca-suave),
-[data-gesto="chicana"]   :is(.v-ojos-guino,         .v-cejas-alta,     .v-boca-torcida),
-[data-gesto="sorpresa"]  :is(.v-ojos-grandes,       .v-cejas-arriba,   .v-boca-o),
-[data-gesto="duda"]      :is(.v-ojos-entrecerrados, .v-cejas-caidas,   .v-boca-ondulada),
-[data-gesto="veredicto"] :is(.v-ojos-felices,       .v-cejas-contento, .v-boca-risa){ display:block; }
+[data-gesto="saludo"]    :is(.v-ojos-abiertos, .v-cejas-normal,  .v-boca-suave),
+[data-gesto="pensando"]  :is(.v-ojos-abiertos, .v-cejas-una,     .v-boca-recta),
+[data-gesto="asiente"]   :is(.v-ojos-bajos,    .v-cejas-serenas, .v-boca-suave),
+[data-gesto="veredicto"] :is(.v-ojos-abiertos, .v-cejas-serenas, .v-boca-suave){ display:block; }
 
 /* respiración: sube y baja como quien está parado esperando */
 .vasco{ animation:v-respira calc(4.2s * var(--dur)) ease-in-out infinite; transform-origin:50% 90%; }
 @keyframes v-respira{
   0%,100%{ transform:translateY(0) rotate(0deg); }
-  50%    { transform:translateY(-5px) rotate(-.6deg); }
+  50%    { transform:translateY(-3px); }
 }
 /* parpadeo cada tanto, no en loop constante: si parpadea seguido asusta */
 .v-parpadeo{ animation:v-parpadea calc(6.5s * var(--dur)) infinite; transform-origin:center; }
@@ -607,14 +605,12 @@ button{ font:inherit; color:inherit; }
   0%,95.5%,100%{ transform:scaleY(1); }
   97%          { transform:scaleY(.08); }
 }
-/* cuando piensa se inclina y mueve la pinza */
+/* cuando piensa inclina apenas la cabeza; cuando asiente, la baja una vez */
 [data-gesto="pensando"] .v-cabeza{ animation:v-piensa calc(2.4s * var(--dur)) ease-in-out infinite; transform-origin:105px 150px; }
-@keyframes v-piensa{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(3.5deg); } }
-.v-brazo{ transform-origin:52px 196px; animation:v-pinza calc(3.6s * var(--dur)) ease-in-out infinite; }
-@keyframes v-pinza{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(-7deg); } }
-/* en el veredicto pega un saltito y se queda */
-[data-gesto="veredicto"] .vasco,
-.vasco--remata{ animation:v-remata calc(.7s * var(--dur)) cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes v-piensa{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(2.5deg); } }
+[data-gesto="asiente"] .v-cabeza{ animation:v-asiente calc(.9s * var(--dur)) ease-in-out both; transform-origin:105px 150px; }
+@keyframes v-asiente{ 0%,100%{ transform:translateY(0); } 45%{ transform:translateY(4px) rotate(-1deg); } }
+/* El salto es de Bofito. Don Bo presenta el plato quieto. */
 @keyframes v-remata{
   0%  { transform:translateY(0) scale(1); }
   40% { transform:translateY(-16px) scale(1.06); }
@@ -650,7 +646,7 @@ button{ font:inherit; color:inherit; }
 .dice__vasco{ flex:none; align-self:flex-end; }
 
 @media (prefers-reduced-motion: reduce){
-  .vasco, .v-parpadeo, .v-brazo, [data-gesto="pensando"] .v-cabeza{ animation:none !important; }
+  .vasco, .v-parpadeo, [data-gesto="pensando"] .v-cabeza, [data-gesto="asiente"] .v-cabeza{ animation:none !important; }
 }
 
 /* ── FORMATOS DE PREGUNTA ────────────────────────────────────────── */
@@ -1284,14 +1280,14 @@ html.visor-abierto{ overflow:hidden; }
         <h1 class="marca" id="h-landing">Bo<em>Fomento</em></h1>
         <p class="lema">Estamos en la playa</p>
         <p class="ubic">Playa Fomento &middot; Colonia &middot; Uruguay</p>
-        <p class="bajada">La carta entera acá. Y si no sabés qué pedir, el Chef te arma la mesa: con qué empezar, qué plato y con qué bajarlo.</p>
+        <p class="bajada">La carta completa de la casa. Y si no sabés qué elegir, el Chef te propone la mesa: con qué empezar, qué plato y qué tomar.</p>
 
         <div class="hero__acciones">
           <button class="btn btn--sol" data-ir="carta">Ver la carta</button>
-          <button class="btn btn--linea" data-ir="chef">Que te lea el Chef</button>
+          <button class="btn btn--linea" data-ir="chef">Consultar al Chef</button>
         </div>
         <div class="hero__acciones" style="margin-top:12px;grid-template-columns:1fr">
-          <button class="btn btn--linea" id="b-landing-kid">¿Vienen los más chicos?</button>
+          <button class="btn btn--linea" id="b-landing-kid">¿Vienen chicos a la mesa?</button>
         </div>
 
         <div class="hero__pie">
@@ -1303,7 +1299,7 @@ html.visor-abierto{ overflow:hidden; }
 
     <div class="envoltura crece" style="padding-block:26px 40px">
       <div class="lo-que-hay">
-        <p class="lo-que-hay__titulo">Lo que hay</p>
+        <p class="lo-que-hay__titulo">En la carta</p>
         <span class="deslizar" id="pista-deslizar" aria-hidden="true" hidden>Deslizá <span class="deslizar__flecha">&rarr;</span></span>
       </div>
       <div class="riel-marco" id="marco-landing"><div class="riel" id="riel-landing"></div></div>
@@ -1358,8 +1354,8 @@ html.visor-abierto{ overflow:hidden; }
       <div class="pie__olas olas olas--noche" aria-hidden="true"></div>
       <div class="envoltura">
         <p class="pie__marca">¿Y si no sabés qué pedir?</p>
-        <p style="margin-bottom:16px">Contale cómo comés y te arma la mesa entera, desde la entrada hasta con qué bajarla.</p>
-        <button class="btn btn--sol" data-ir="chef">Que te lea el Chef</button>
+        <p style="margin-bottom:16px">Contale cómo te gusta comer y te propone la mesa completa: entrada, plato principal, qué tomar y postre.</p>
+        <button class="btn btn--sol" data-ir="chef">Consultar al Chef</button>
       </div>
     </footer>
   </section>
@@ -2333,13 +2329,13 @@ const PREGUNTAS = [
     opciones:[
       { texto:"Soy vegetariano", emo:"🥬", excluye:{ requiere:"vegetariano" }, eco:"que sos vegetariano",
         lleva:"así que no aparece carne en ninguna parte de lo que te propongo",
-        chiste:"Anotado. Y no te voy a ofrecer una guarnición haciéndola pasar por plato." },
+        chiste:"Anotado. Vas a recibir un plato pensado así, no una guarnición haciéndose pasar por plato." },
       { texto:"Pescado y mariscos no", emo:"🐟", excluye:{ contiene:["pescado","mariscos"] }, eco:"que del mar no comés nada",
-        chiste:"Bien saberlo antes y no después." },
+        chiste:"Mejor saberlo desde el principio. Anotado." },
       { texto:"Achuras no", emo:"🫀", excluye:{ contiene:["achuras"] }, eco:"que las achuras no van",
-        chiste:"Hay bastante parrilla afuera de las achuras. Seguimos." },
+        chiste:"Anotado. La parrilla tiene mucho más para ofrecer." },
       { texto:"Hoy sin alcohol", emo:"💧", excluye:{ contiene:["alcohol"] }, eco:"que hoy no tomás alcohol",
-        chiste:"Perfecto. Para acompañar hay cosas que no son agua sola." },
+        chiste:"Perfecto. Hay muy buenas opciones sin alcohol para acompañar." },
 
       /* ── De acá para abajo no son gustos ────────────────────────────
          Una alergia y una preferencia se marcan en el mismo lugar porque
@@ -2350,26 +2346,26 @@ const PREGUNTAS = [
       { texto:"Celiaquía o sin gluten", emo:"🌾", alergia:"gluten",
         excluye:{ requiere:"singluten" }, eco:"que el gluten no te cae",
         lleva:"así que me quedé sólo con lo que está marcado sin TACC, no con lo que parece no tenerlo",
-        chiste:"La parrilla entera es tuya, así que no vas a perder gran cosa." },
+        chiste:"Los cortes a la brasa, solos, no llevan gluten: vas a tener de dónde elegir." },
       { texto:"Alergia a los lácteos", emo:"🥛", alergia:"lácteos",
         excluye:{ contiene:["lacteos"] }, eco:"que sos alérgico a los lácteos",
         lleva:"y eso saca sesenta platos de la carta, así que lo tuve en cuenta desde el principio",
-        chiste:"Eso cambia bastante la carta. Vamos a trabajar con lo que queda, que es mucho." },
+        chiste:"Eso cambia bastante la carta, pero queda mucho y muy bueno para elegir." },
       { texto:"Alergia al huevo", emo:"🥚", alergia:"huevo",
         excluye:{ contiene:["huevo"] }, eco:"que sos alérgico al huevo",
         lleva:"así que quedaron afuera los rebozados y las salsas que lo llevan",
-        chiste:"Anotado. Los rebozados quedan afuera solos." },
+        chiste:"Anotado. Dejo afuera los rebozados y las salsas que lo llevan." },
       { texto:"Alergia a los frutos secos", emo:"🥜", alergia:"frutos secos",
         excluye:{ contiene:["frutos-secos"] }, eco:"que sos alérgico a los frutos secos",
         lleva:"y con eso conviene que hables con el mozo igual, porque es el que más se esconde",
-        chiste:"Ese es de los que hay que confirmar con la cocina sí o sí. Te lo voy a recordar al final." },
+        chiste:"Eso conviene confirmarlo siempre con la cocina. Te lo recuerdo al final." },
       { texto:"Alergia a los mariscos", emo:"🦐", alergia:"mariscos",
         excluye:{ contiene:["mariscos"] }, eco:"que sos alérgico a los mariscos",
         lleva:"así que no te va a aparecer nada del mar con caparazón",
         chiste:"Entendido. Del mar hay más cosas que mariscos." },
 
       { texto:"Como de todo", emo:"🍽️", exclusiva:true, excluye:null, eco:"que comés de todo",
-        chiste:"Entonces tengo la carta entera para trabajar." }
+        chiste:"Entonces trabajo con la carta completa." }
     ] },
 
   /* El hambre habla del tamaño de la porción, que la carta no tiene
@@ -2382,10 +2378,10 @@ const PREGUNTAS = [
     blandoEje:"intensidad", pesoBlando:0.45,
     marcas:[
       { hasta:1, txt:"Entonces vamos por algo corto y bien hecho.", eco:"que venías a picar y nada más", lleva:"así que fui a algo corto y bien hecho" },
-      { hasta:3, txt:"Picoteo largo. Eso lo resuelvo con la entrada.", eco:"que venías a picotear", lleva:"y eso lo resuelvo sobre todo con la entrada", si:{ hayEntrada:true } },
-      { hasta:6, txt:"Hambre de gente normal. Con eso trabajo bien.",  eco:"que traías un hambre normal", lleva:"con eso trabajo cómodo" },
+      { hasta:3, txt:"Para picar. Eso lo resuelvo con la entrada.", eco:"que venías a picotear", lleva:"y eso lo resuelvo sobre todo con la entrada", si:{ hayEntrada:true } },
+      { hasta:6, txt:"Un apetito normal. Con eso trabajo cómodo.",  eco:"que traías un hambre normal", lleva:"con eso trabajo cómodo" },
       { hasta:8, txt:"Bien. Entonces la entrada no es opcional.",      eco:"que venías con hambre en serio", lleva:"entonces la entrada no era opcional", si:{ hayEntrada:true } },
-      { hasta:10, txt:"Con ese hambre te armo la mesa entera.",        eco:"que te comías la carta entera", lleva:"y con ese hambre te armo la mesa entera" }
+      { hasta:10, txt:"Con ese apetito, te armo la mesa completa.",        eco:"que venías con mucho apetito", lleva:"y con ese apetito te armo la mesa completa" }
     ] },
 
 /* ══ LAS ANCLAS — van en todas las tandas ═══════════════════════════
@@ -2399,32 +2395,32 @@ const PREGUNTAS = [
 
   { id:"antojo", tipo:"sabor", peso:"alto", grupo:"antojo", ancla:true, formato:"grilla", modos:["express","completo"],
     texto:"Ahora mismo, ¿qué te está pidiendo el cuerpo?",
-    nota:"Lo primero que se te cruce. Si no sabés, que elija yo.",
+    nota:"Lo primero que se te ocurra. Si no sabés, elijo yo.",
     opciones:[
       { texto:"Algo a las brasas", emo:"🔥", antojo:"parrilla", pesos:{ intensidad:+2, untuosidad:+1 },
         eco:"que el cuerpo te pedía brasa", lleva:"así que lo tuyo sale de la parrilla", si:{ antojo:"parrilla" },
-        chiste:"Entonces la parrilla ya está prendida para vos." },
+        chiste:"Buena elección: la brasa es la especialidad de esta cocina." },
       { texto:"Una pizza al horno de barro", emo:"🍕", antojo:"pizza", pesos:{ social:+2, untuosidad:+1 },
         eco:"que tenías ganas de pizza", lleva:"así que fui al horno de barro, a las pizzas", si:{ antojo:"pizza" },
-        chiste:"Borde crocante y muzza que estira. Dale." },
+        chiste:"Horno de barro bien caliente: borde crocante y masa en su punto." },
       { texto:"Una pasta", emo:"🍝", antojo:"pasta", pesos:{ untuosidad:+1, intensidad:-1 },
         eco:"que tenías ganas de pasta", lleva:"así que fui a las pastas", si:{ antojo:"pasta" },
-        chiste:"Comida de tenedor. De lo que mejor sale acá." },
+        chiste:"Muy bien. En una pasta manda la salsa, y de eso me ocupo yo." },
       { texto:"Un risotto", emo:"🍚", antojo:"risotto", pesos:{ untuosidad:+3, aventura:+1 },
         eco:"que tenías ganas de risotto", lleva:"así que fui a los risottos", si:{ antojo:"risotto" },
-        chiste:"Cremoso y a punto. Eso pide paciencia de cocina, y acá la hay." },
+        chiste:"Un risotto pide paciencia y el punto justo. Buena elección." },
       { texto:"Algo al horno, bien casero", emo:"🥘", antojo:"horno", pesos:{ untuosidad:+2 },
         eco:"que te pedía algo casero, de horno", lleva:"así que te llevo a los especiales del horno de barro", si:{ antojo:"horno" },
-        chiste:"Gratinado y con tiempo de horno. Eso lo tengo." },
+        chiste:"Cocción lenta y gratinado: para eso está el horno de barro." },
       { texto:"Una milanesa", emo:"🍋", antojo:"milanesa", pesos:{ untuosidad:+2, aventura:-1 },
         eco:"que tenías ganas de milanesa", lleva:"así que fui a las milanesas", si:{ antojo:"milanesa" },
-        chiste:"Con limón al lado. La que nunca falla." },
+        chiste:"Un clásico. Bien hecha y con limón al costado, no falla." },
       { texto:"Burger, chivito o sándwich", emo:"🍔", antojo:"mano", pesos:{ untuosidad:+2, intensidad:+1, social:+1 },
         eco:"que tenías ganas de algo para comer con la mano", lleva:"así que fui a lo que se agarra con las dos manos", si:{ antojo:"mano" },
-        chiste:"Lo que se come con ganas y sin culpa." },
+        chiste:"Bien. También eso merece estar bien hecho." },
       { texto:"Algo fresco y liviano", emo:"🥗", antojo:"liviano", pesos:{ untuosidad:-3, acidez:+2 },
-        eco:"que tenías ganas de algo fresco y liviano", lleva:"así que no te mando nada pesado", si:{ antojo:"liviano" },
-        chiste:"Con este sol, tiene todo el sentido." },
+        eco:"que tenías ganas de algo fresco y liviano", lleva:"así que no te propongo nada pesado", si:{ antojo:"liviano" },
+        chiste:"Con este calor, tiene todo el sentido." },
       { texto:"Sorprendeme", emo:"🎲", pesos:{ aventura:+3 },
         eco:"que te sorprendiera", lleva:"así que elegí yo, con todo lo demás que me dijiste",
         chiste:"Eso es lo que más me gusta escuchar." }
@@ -2445,16 +2441,16 @@ const PREGUNTAS = [
         chiste:"Bien. Ahí el trabajo fino está en lo que tomás al lado." },
       { texto:"Pollo", emo:"🍗", afin:{ proteina:"pollo" },
         pesos:{ intensidad:-1, untuosidad:0, acidez:+1 }, eco:"que ibas por el pollo", lleva:"que es suave, así que el sabor fuerte lo pongo antes", si:{ proteina:"pollo", hayEntrada:true },
-        chiste:"La opción que nadie defiende y todos terminan comiendo contentos." },
+        chiste:"Bien. Un pollo bien cocinado dice mucho de una cocina." },
       { texto:"Cerdo", emo:"🥓", afin:{ proteina:"cerdo" },
         pesos:{ intensidad:+2, untuosidad:+3 }, eco:"que te quedabas con el cerdo", lleva:"que ya trae su grasa, así que no la duplico", si:{ proteina:"cerdo" },
-        chiste:"El cerdo bien hecho es de lo mejor que sale de esa parrilla." },
+        chiste:"Buena elección. Bien hecho, el cerdo es de lo mejor de la parrilla." },
       { texto:"Queso", emo:"🧀", afin:{ proteina:"queso" },
         pesos:{ untuosidad:+3, intensidad:+1, social:+2 }, eco:"que te quedabas con el queso", lleva:"y sobre eso arma media carta esta cocina",
         chiste:"Con eso me alcanza para saber cómo arranca tu mesa." },
       { texto:"Verduras", emo:"🥗", afin:{ proteina:"vegetal" },
-        pesos:{ untuosidad:-3, acidez:+2, intensidad:-1 }, eco:"que ibas por las verduras", lleva:"y acá eso no es un plato de consuelo", si:{ proteina:"vegetal" },
-        chiste:"Acá eso no es un castigo. Hay cosas que valen la pena." }
+        pesos:{ untuosidad:-3, acidez:+2, intensidad:-1 }, eco:"que ibas por las verduras", lleva:"y acá las verduras tienen platos propios", si:{ proteina:"vegetal" },
+        chiste:"Acá las verduras tienen platos propios, y valen la pena." }
     ] },
 
   { id:"entrada-como", tipo:"sabor", peso:"alto", grupo:"entrada", modos:["express","completo"],
@@ -2463,7 +2459,7 @@ const PREGUNTAS = [
       { texto:"Algo al medio para todos", emo:"🫱", pesos:{ social:+3, untuosidad:+2, intensidad:+1 },
         eco:"que empezabas con algo al medio", lleva:"por eso la mesa arranca con algo para compartir",
         si:{ hayEntrada:true },
-        chiste:"Así se empieza. La cocina tarda y la mesa no puede estar vacía." },
+        chiste:"Así empieza una buena mesa: algo al centro mientras se cocina lo demás." },
       { texto:"Algo liviano para abrir", emo:"🥬", pesos:{ acidez:+3, untuosidad:-2 },
         eco:"que abrías con algo liviano", lleva:"así llegás con hambre al plato principal",
         chiste:"Bien pensado: así llegás con hambre al plato principal." },
@@ -2497,56 +2493,56 @@ const PREGUNTAS = [
     texto:"¿Cómo te gusta que llegue la comida?",
     opciones:[
       { texto:"Bien dorada por fuera", emo:"🔥", pesos:{ intensidad:+3, untuosidad:+1 },
-        eco:"que la querías bien dorada", lleva:"ahí está el sabor, y el corte que te doy lo aguanta", si:{ categoria:"parrilla", proteina:"carne" },
-        chiste:"Ahí está el sabor. El que pide todo pálido no sabe lo que se pierde." },
+        eco:"que la querías bien dorada", lleva:"ahí está el sabor, y el corte que te propongo lo admite", si:{ categoria:"parrilla", proteina:"carne" },
+        chiste:"Ahí está el sabor: el dorado es lo que le da carácter al plato." },
       { texto:"Jugosa por dentro", emo:"💧", pesos:{ untuosidad:+2, intensidad:+1 },
         eco:"que la querías jugosa", lleva:"por eso el corte es de los que viven del jugo", si:{ categoria:"parrilla", proteina:"carne" },
-        chiste:"Con vos el parrillero se va a entender bien." },
+        chiste:"Así es como mejor se expresa un buen corte." },
       { texto:"Cocida del todo", emo:"⏲️", cocido:true, pesos:{ intensidad:-1, untuosidad:-1 },
         eco:"que la querías cocida del todo", lleva:"entonces elegí un corte que no se pone duro", si:{ categoria:"parrilla", proteina:"carne", aguantaCocido:true },
         chiste:"Está bien, se hace. Sólo hay que elegir el corte correcto." },
       { texto:"Como salga, confío", emo:"🙌", pesos:{ aventura:+2 },
         eco:"que confiabas en la cocina", lleva:"y así es como mejor se come",
-        chiste:"Esa es la mejor manera de comer, la verdad." }
+        chiste:"Gracias por la confianza. La cocina la va a cuidar." }
     ] },
 
   { id:"salsa", tipo:"sabor", peso:"alto", grupo:"salsa", modos:["express","completo"],
     texto:"La salsa, ¿dónde va?",
     opciones:[
       { texto:"Encima y sin miedo", emo:"🥣", pesos:{ untuosidad:+3, intensidad:+2 },
-        eco:"que la salsa la querías encima", lleva:"así que no te mando nada seco", si:{ untuosidadMin:7 },
-        chiste:"Entonces no te voy a mandar nada seco." },
+        eco:"que la salsa la querías encima", lleva:"así que no te propongo nada seco", si:{ untuosidadMin:7 },
+        chiste:"Entonces no te propongo nada seco." },
       { texto:"Aparte, yo me arreglo", emo:"🥄", pesos:{ untuosidad:0, aventura:+1 },
         eco:"que la salsa la querías aparte", lleva:"vos manejás el plato, yo pongo el producto",
-        chiste:"El que controla la salsa controla el plato. Bien." },
+        chiste:"Bien: así cada bocado lo terminás vos." },
       { texto:"El plato solo, sin nada", emo:"🍖", pesos:{ untuosidad:-3, intensidad:+1 },
         eco:"que preferías el plato solo", lleva:"producto puro, que es donde se nota si la cocina es buena", si:{ categoria:["parrilla","ensaladas"] },
         chiste:"Producto puro. Ahí se nota si la cocina es buena o no." },
       { texto:"Que se bañe entero", emo:"🌊", pesos:{ untuosidad:+3, social:+1 },
-        eco:"que querías el plato bañado", lleva:"vas a necesitar pan, te aviso desde ahora",
-        chiste:"Vas a necesitar pan. Ya te lo aviso." }
+        eco:"que querías el plato bañado", lleva:"y para eso, que no falte el pan en la mesa",
+        chiste:"Entonces que no falte el pan en la mesa." }
     ] },
 
   { id:"guarnicion", tipo:"sabor", peso:"bajo", grupo:"guarnicion", modos:["completo"],
     texto:"Al lado del plato, ¿qué querés ver?",
     opciones:[
       { texto:"Papas fritas", emo:"🍟", pesos:{ untuosidad:+3, intensidad:+1 },
-        eco:"que querías papas al lado", chiste:"La respuesta honesta. Nadie se arrepintió nunca." },
+        eco:"que querías papas al lado", chiste:"Un clásico que nunca falla." },
       { texto:"Ensalada", emo:"🥗", pesos:{ acidez:+3, untuosidad:-2 },
         eco:"que querías ensalada al lado", chiste:"Y ahí el plato se equilibra solo." },
       { texto:"Puré", emo:"🥔", pesos:{ untuosidad:+2, intensidad:-1 },
-        eco:"que querías puré", chiste:"Comida de las que abrazan. Tiene su lugar y no es menor." },
+        eco:"que querías puré", chiste:"Suave y reconfortante. Tiene su lugar." },
       { texto:"Nada, el plato solo", emo:"🍽️", pesos:{ intensidad:+2, untuosidad:-1 },
-        eco:"que querías el plato solo", chiste:"El que sabe lo que vino a comer." }
+        eco:"que querías el plato solo", chiste:"El producto y nada más. Me parece bien." }
     ] },
 
   { id:"pan", tipo:"sabor", peso:"bajo", grupo:"habito", modos:["completo"],
     texto:"El pan que ponen en la mesa…",
     opciones:[
       { texto:"Se termina antes del plato", emo:"🍞", pesos:{ untuosidad:+2, social:+2 },
-        eco:"que el pan no llegaba al plato", chiste:"Por eso mismo te conviene una entrada como la gente." },
+        eco:"que el pan no llegaba al plato", chiste:"Por eso mismo te conviene una buena entrada." },
       { texto:"Lo dejo para mojar", emo:"🥖", pesos:{ untuosidad:+2, intensidad:+1 },
-        eco:"que el pan lo guardabas para mojar", chiste:"Ese es el uso correcto del pan. Sin discusión." },
+        eco:"que el pan lo guardabas para mojar", chiste:"Es el mejor destino que puede tener el pan." },
       { texto:"Casi no lo toco", emo:"🙅", pesos:{ untuosidad:-2, acidez:+1 },
         eco:"que casi no comías pan", chiste:"Entonces vamos a cuidar que el plato llene por sí solo." }
     ] },
@@ -2557,7 +2553,7 @@ const PREGUNTAS = [
       { texto:"Siempre hay lugar", emo:"🍰", pesos:{ dulce:+3 },
         eco:"que siempre te quedaba lugar para el postre", chiste:"Anotado. Igual hoy te voy a poner el acento al principio de la comida." },
       { texto:"Si me queda lugar", emo:"🤔", pesos:{ dulce:+1 },
-        eco:"que el postre dependía de cómo vinieras", chiste:"Sinceridad. Lo dejo anotado por si acaso." },
+        eco:"que el postre dependía de cómo vinieras", chiste:"Razonable. Lo dejo previsto." },
       { texto:"Prefiero un café", emo:"☕", pesos:{ dulce:-1, intensidad:+1 },
         eco:"que preferías cerrar con un café", chiste:"Cerrar con café es de gente que comió bien." },
       { texto:"No soy de dulce", emo:"🧂", pesos:{ dulce:-3 },
@@ -2571,19 +2567,19 @@ const PREGUNTAS = [
         eco:"que el limón lo tirabas sin miedo", chiste:"El limón bien puesto levanta un plato entero." },
       { texto:"Unas gotas", emo:"💧", pesos:{ acidez:+1 },
         eco:"que el limón en gotas", chiste:"Lo justo. Ni se nota y sin embargo cambia todo." },
-      { texto:"Ni se te ocurra", emo:"🚫", pesos:{ acidez:-3, untuosidad:+1 },
-        eco:"que el limón ni de casualidad", chiste:"Respetado. Hay platos donde estorba, es verdad." }
+      { texto:"Mejor sin limón", emo:"🚫", pesos:{ acidez:-3, untuosidad:+1 },
+        eco:"que preferís la comida sin limón", chiste:"Respetado. Hay platos donde estorba, es verdad." }
     ] },
 
   { id:"ajo-cebolla", tipo:"sabor", peso:"bajo", grupo:"intensidad", modos:["completo"],
-    texto:"Ajo y cebolla, ¿cómo andamos?",
+    texto:"Ajo y cebolla: ¿cuánto te gustan?",
     opciones:[
       { texto:"Cuanto más mejor", emo:"🧄", pesos:{ intensidad:+3, aventura:+1 },
         eco:"que el ajo cuanto más mejor", chiste:"Así se cocina. El ajo bien hecho no tapa nada, levanta." },
       { texto:"Con moderación", emo:"🧅", pesos:{ intensidad:+1 },
         eco:"que el ajo con moderación", chiste:"El punto donde queda bien para todos." },
       { texto:"Mejor que no", emo:"🚫", pesos:{ intensidad:-2, acidez:+1 },
-        eco:"que preferías esquivar el ajo", chiste:"Tranquilo, hay platos que no lo necesitan." }
+        eco:"que preferías esquivar el ajo", chiste:"Sin problema: hay platos que no lo necesitan." }
     ] },
 
 /* ══ LAS SENSORIALES — no preguntan qué te gusta, preguntan cómo lo
@@ -2591,14 +2587,14 @@ const PREGUNTAS = [
       miró comer y no a un formulario. ════════════════════════════════ */
 
   { id:"olor", tipo:"sabor", peso:"alto", grupo:"olfato", formato:"grilla", modos:["express","completo"],
-    texto:"¿Qué olor te da hambre de golpe? El primero que te tire.",
+    texto:"¿Qué aroma te abre el apetito? El primero que se te venga.",
     opciones:[
-      { emo:"🔥", texto:"Brasa encendida",  fuego:"parrilla", pesos:{ intensidad:+3, untuosidad:+1 }, eco:"que el olor a brasa te desarma", lleva:"por eso te llevo a la parrilla y no al horno", si:{ categoria:"parrilla" },
-        chiste:"Ese olor vende más que cualquier carta." },
+      { emo:"🔥", texto:"Brasa encendida",  fuego:"parrilla", pesos:{ intensidad:+3, untuosidad:+1 }, eco:"que el aroma de la brasa te abre el apetito", lleva:"por eso te llevo a la parrilla y no al horno", si:{ categoria:"parrilla" },
+        chiste:"Es el aroma de esta cocina. Lo conozco bien." },
       { emo:"🥖", texto:"Pan recién hecho", fuego:"horno", pesos:{ untuosidad:+2, intensidad:-1 }, eco:"que te gana el pan recién hecho", lleva:"entonces lo tuyo es el horno de barro", si:{ categoria:"horno" },
-        chiste:"No conozco a nadie que le diga que no a eso." },
-      { emo:"🧄", texto:"Ajo en la sartén", pesos:{ intensidad:+3, aventura:+1 }, eco:"que el ajo en la sartén te llama", lleva:"así que te doy algo con carácter y no tibio", si:{ intensidadMin:7 },
-        chiste:"Eso es olor a que alguien está cocinando de verdad." },
+        chiste:"Difícil resistirse. Eso me dice bastante." },
+      { emo:"🧄", texto:"Ajo en la sartén", pesos:{ intensidad:+3, aventura:+1 }, eco:"que el ajo en la sartén te llama", lleva:"así que te propongo algo con carácter", si:{ intensidadMin:7 },
+        chiste:"Es el aroma de una cocina que trabaja en serio." },
       { emo:"🌊", texto:"El mar",           pesos:{ acidez:+3, untuosidad:-2 }, eco:"que te tira el olor del mar", lleva:"de ahí sale medio veredicto", si:{ proteina:["pescado","mariscos"] },
         chiste:"Estás en el lugar indicado, entonces." },
       { emo:"🧈", texto:"Manteca derretida",pesos:{ untuosidad:+3 }, eco:"que la manteca derretida te puede", lleva:"por eso el plato va para el lado graso", si:{ untuosidadMin:7 },
@@ -2606,10 +2602,10 @@ const PREGUNTAS = [
       { emo:"☕", texto:"Café recién hecho", pesos:{ intensidad:+1, dulce:+1 }, eco:"que el café recién hecho te para", lleva:"sos de los que se quedan en la sobremesa, y eso cambia el final",
         chiste:"Sos de los que se quedan en la sobremesa. Eso cambia cómo cierro la comida." },
       { emo:"🍋", texto:"Cítrico recién cortado", pesos:{ acidez:+3 }, eco:"que te despierta un cítrico recién cortado", lleva:"así que busqué algo que limpie la boca", si:{ acidezMin:5 },
-        chiste:"Nariz fina. Eso me sirve." },
+        chiste:"Buen olfato. Eso me sirve." },
       { emo:"🧅", texto:"Cebolla dorándose", pesos:{ intensidad:+2, untuosidad:+2 }, eco:"que la cebolla dorándose te gana", lleva:"es olor a cocina de verdad, y para ahí fui",
         chiste:"El olor que hace que uno entre a un lugar sin haber leído la carta." },
-      { emo:"🌿", texto:"Hierbas frescas",   pesos:{ acidez:+2, aventura:+2 }, eco:"que te llevan las hierbas frescas", lleva:"tenés mejor paladar del que aparentás",
+      { emo:"🌿", texto:"Hierbas frescas",   pesos:{ acidez:+2, aventura:+2 }, eco:"que te llevan las hierbas frescas", lleva:"y eso habla de un paladar atento",
         chiste:"Buen detalle. Eso me orienta bastante." }
     ] },
 
@@ -2621,7 +2617,7 @@ const PREGUNTAS = [
       { a:{ texto:"Crocante", emo:"🥖", pesos:{ intensidad:+2, untuosidad:+1 } },
         b:{ texto:"Cremoso",  emo:"🥄", pesos:{ untuosidad:+3, intensidad:-1 } } },
       { a:{ texto:"Jugoso",   emo:"💧", pesos:{ untuosidad:+2 } },
-        b:{ texto:"Sequito",  emo:"🍘", pesos:{ untuosidad:-3, intensidad:+1 } } },
+        b:{ texto:"Seco",     emo:"🍘", pesos:{ untuosidad:-3, intensidad:+1 } } },
       { a:{ texto:"Caliente", emo:"♨️", pesos:{ intensidad:+2, acidez:-2 } },
         b:{ texto:"Frío",     emo:"🧊", pesos:{ acidez:+3, intensidad:-1 } } },
       { a:{ texto:"Al medio", emo:"🫱", pesos:{ social:+3 } },
@@ -2643,33 +2639,33 @@ const PREGUNTAS = [
     opciones:[
       { texto:"Al lado del fuego, con la pinza", emo:"🔥", fuego:"parrilla", pesos:{ intensidad:+2, untuosidad:+1 },
         eco:"que en un almuerzo largo estás al lado del fuego", lleva:"así que lo tuyo sale de la parrilla", si:{ categoria:"parrilla" },
-        chiste:"El que está al lado del fuego come primero. Y mejor." },
+        chiste:"Ahí se aprende a comer bien. Lo tengo en cuenta." },
       { texto:"Abriendo el horno a ver cómo va", emo:"🫓", fuego:"horno", pesos:{ untuosidad:+2, aventura:+1 },
         eco:"que en un almuerzo largo estás abriendo el horno", lleva:"así que te llevo al horno de barro y no a la parrilla", si:{ categoria:"horno" },
         chiste:"Paciencia de horno. Eso se nota en lo que te gusta." },
       { texto:"Revolviendo la olla", emo:"🥘", fuego:"olla", pesos:{ untuosidad:+2, intensidad:-1 },
         eco:"que en un almuerzo largo estás revolviendo la olla", lleva:"así que fui a la olla y no a la brasa", si:{ categoria:["pastas","risottos"] },
-        chiste:"Comida de cuchara. La que no falla nunca." },
+        chiste:"Cocina de cuchara y de tiempo. Buena señal." },
       { texto:"En la mesa, picando lo que salga", emo:"🫒", pesos:{ social:+3, aventura:+1 },
         eco:"que en un almuerzo largo estás en la mesa picando", lleva:"por eso la mesa arranca con algo para compartir", si:{ hayEntrada:true },
-        chiste:"El mejor lugar. Llega todo y no hay que hacer nada." }
+        chiste:"Un buen lugar: todo termina llegando a la mesa." }
     ] },
 
   { id:"pelea", tipo:"sabor", peso:"alto", grupo:"fuego", modos:["express","completo"],
-    texto:"En la mesa, ¿qué es lo que siempre te peleás?",
+    texto:"En la mesa, ¿qué es lo que nunca dejás pasar?",
     opciones:[
       { texto:"La puntita dorada del asado", emo:"🥩", fuego:"parrilla", pesos:{ intensidad:+3, untuosidad:+1 },
-        eco:"que la puntita dorada del asado te la peleás", lleva:"así que lo tuyo sale de la parrilla", si:{ categoria:"parrilla" },
-        chiste:"Es la mejor parte y todos lo saben. Por eso hay pelea." },
+        eco:"que la puntita dorada del asado no la dejás pasar", lleva:"así que lo tuyo sale de la parrilla", si:{ categoria:"parrilla" },
+        chiste:"Es la mejor parte del asado. Tenés buen ojo." },
       { texto:"El borde crocante de la pizza", emo:"🍕", fuego:"horno", pesos:{ intensidad:+1, untuosidad:+1 },
-        eco:"que el borde crocante de la pizza te lo peleás", lleva:"y ese borde sólo lo da el horno de barro", si:{ categoria:"horno" },
-        chiste:"El que deja el borde no sabe lo que se pierde." },
+        eco:"que el borde crocante de la pizza no lo dejás pasar", lleva:"y ese borde sólo lo da el horno de barro", si:{ categoria:"horno" },
+        chiste:"En el borde es donde se nota un buen horno." },
       { texto:"La costra gratinada de arriba", emo:"🧀", fuego:"horno", pesos:{ untuosidad:+3 },
-        eco:"que la costra gratinada te la peleás", lleva:"así que te llevo al horno de barro y no a la parrilla", si:{ categoria:"horno" },
-        chiste:"Esa costra es lo único que se raspa de la fuente con los dedos." },
+        eco:"que la costra gratinada no la dejás pasar", lleva:"así que te llevo al horno de barro y no a la parrilla", si:{ categoria:"horno" },
+        chiste:"La costra es lo mejor del gratinado. Coincido." },
       { texto:"La última milanesa de la fuente", emo:"🍽️", fuego:"sarten", pesos:{ untuosidad:+2, aventura:-1 },
         eco:"que la última milanesa de la fuente es tuya", lleva:"así que fui a la sartén y no a la brasa", si:{ categoria:["milanesas","burgers","chivitos"] },
-        chiste:"Siempre hay una de más. Y siempre tiene dueño." }
+        chiste:"Un clásico de cualquier mesa. Anotado." }
     ] },
 
   { id:"frito-parrilla", tipo:"sabor", peso:"bajo", grupo:"coccion", modos:["express","completo"],
@@ -2678,11 +2674,11 @@ const PREGUNTAS = [
       { texto:"Frito", emo:"🍟", fuego:"sarten", pesos:{ untuosidad:+3, intensidad:+1 },
         eco:"que preferís lo frito",
         lleva:"y eso pide algo que corte la grasa al lado",
-        chiste:"Sin vueltas. Con eso sé por dónde ir." },
+        chiste:"Claro. Con eso sé por dónde ir." },
       { texto:"A la parrilla", emo:"🔥", fuego:"parrilla", pesos:{ intensidad:+3, untuosidad:-1 },
         eco:"que preferís la parrilla",
         lleva:"que es donde esta cocina hace su mejor trabajo", si:{ categoria:"parrilla" },
-        chiste:"Es la casa. No te voy a contradecir." }
+        chiste:"Es la especialidad de la casa. Coincidimos." }
     ] },
 
   { id:"con-quien", tipo:"sabor", peso:"alto", grupo:"social", modos:["express","completo"],
@@ -2695,33 +2691,33 @@ const PREGUNTAS = [
       { texto:"Con amigos", emo:"👥", pesos:{ social:+3, untuosidad:+1 },
         eco:"que venías con amigos", lleva:"por eso lo que abre la mesa va al medio", si:{ hayEntrada:true }, chiste:"Entonces la comida va al medio. Es otra manera de pedir." },
       { texto:"Con la familia entera", emo:"👨‍👩‍👧‍👦", pesos:{ social:+3, aventura:-1 },
-        eco:"que venías con la familia", lleva:"hay que conformar a todos, y para eso estoy", chiste:"Ahí hay que conformar a todos. Es lo mío." }
+        eco:"que venías con la familia", lleva:"hay que conformar a todos, y para eso estoy", chiste:"Ahí hay que pensar en todos. De eso me ocupo." }
     ] },
 
   { id:"lugar-nuevo", tipo:"sabor", peso:"alto", grupo:"aventura", modos:["express","completo"],
     texto:"En un lugar que no conocés, ¿qué pedís?",
     opciones:[
       { texto:"Lo que no probé nunca", emo:"🎲", pesos:{ aventura:+3, intensidad:+1 },
-        eco:"que en un lugar nuevo pedís lo que no conocés", lleva:"con vos me puedo dar el gusto de mandar lo bueno de verdad", chiste:"Con vos me puedo dar el gusto de mandarte lo bueno de verdad." },
+        eco:"que en un lugar nuevo pedís lo que no conocés", lleva:"así que te propongo lo más interesante de la carta", chiste:"Entonces puedo proponerte lo más interesante de la carta." },
       { texto:"Lo que hace famoso al lugar", emo:"⭐", fuego:"parrilla", pesos:{ aventura:+1, intensidad:+2 },
-        eco:"que pedís lo que hace famoso al lugar", lleva:"y acá eso es la parrilla", si:{ categoria:"parrilla" }, chiste:"Criterio. Acá eso es la parrilla, para que sepas." },
+        eco:"que pedís lo que hace famoso al lugar", lleva:"y acá eso es la parrilla", si:{ categoria:"parrilla" }, chiste:"Buen criterio. Acá, eso es la parrilla." },
       { texto:"Lo que sé que me gusta", emo:"🔁", pesos:{ aventura:-3 },
-        eco:"que pedís lo que ya sabés que te gusta", lleva:"así que te di algo que no falla", chiste:"Nada que objetar. Te voy a dar algo que no falle." },
+        eco:"que pedís lo que ya sabés que te gusta", lleva:"así que te propuse algo que no falla", chiste:"Nada que objetar. Te propongo algo que no falla." },
       { texto:"Lo que está comiendo el de al lado", emo:"👀", pesos:{ aventura:+2, social:+2 },
-        eco:"que mirás el plato del de al lado", lleva:"te doy el que hace girar cabezas", chiste:"Es la mejor carta que tiene un restaurante: lo que ya está servido." }
+        eco:"que mirás el plato del de al lado", lleva:"así que te propongo uno de los que más se miran en el salón", chiste:"Es la mejor carta que tiene un restaurante: lo que ya está servido." }
     ] },
 
   { id:"mano", tipo:"sabor", peso:"bajo", grupo:"mano", modos:["completo"],
     texto:"Comer con la mano, ¿qué opinás?",
     opciones:[
       { texto:"Es la mejor manera", emo:"🤚", fuego:"mano", pesos:{ social:+3, aventura:+2, untuosidad:+1 },
-        eco:"que comés con la mano sin culpa", lleva:"y lo que te doy se agarra con las dos manos",
+        eco:"que comés con la mano sin culpa", lleva:"y lo que te propongo se come con las manos",
         si:{ categoria:["burgers","chivitos"] },
         chiste:"Hay cosas que con cubiertos pierden la gracia." },
       { texto:"Si nadie me mira", emo:"👀", pesos:{ social:+1, aventura:+1 },
         eco:"que comés con la mano cuando nadie mira", chiste:"Acá eso no es un problema. Estamos en la playa." },
       { texto:"Nunca", emo:"🍴", pesos:{ social:-2, aventura:-2 },
-        eco:"que con la mano nunca", chiste:"Entendido. Te voy a mandar algo que se corte bien." }
+        eco:"que con la mano nunca", chiste:"Entendido. Te propongo algo para comer con cubiertos." }
     ] },
 
 /* ══ LAS DE ESCRIBIR — no mueven ejes. Están porque lo que la persona
@@ -2741,7 +2737,7 @@ const PREGUNTAS = [
     placeholder:"Un plato, una sola cosa",
     ecoTpl:"que a los ocho años comías {}",
     lee:"suma", llevaTpl:"y algo de eso tiene lo que te propongo",
-    chiste:"{}. Eso no se olvida más, y no se reemplaza con nada de esta carta. Pero lo voy a tener en cuenta." },
+    chiste:"{}. Ese recuerdo no se reemplaza con nada de esta carta, pero lo tengo en cuenta." },
 
   { id:"mejor-comida", tipo:"chamuyo", grupo:"memoria", formato:"texto", modos:["completo"],
     texto:"La mejor comida de tu vida, ¿dónde fue?",
@@ -2751,29 +2747,31 @@ const PREGUNTAS = [
 
   { id:"nunca-mas", tipo:"chamuyo", grupo:"memoria", formato:"texto", modos:["completo"],
     texto:"¿Qué es lo que no volverías a comer nunca más?",
-    placeholder:"Sin filtro",
+    placeholder:"Con total sinceridad",
     ecoTpl:"que no volverías a comer {} en tu vida",
     lee:"resta", llevaTpl:"así que no te lo puse en ningún lado",
-    chiste:"{}. Alguien te lo hizo mal una vez. Casi siempre es eso." }
+    chiste:"{}. Muchas veces es una mala preparación la que deja ese recuerdo. Lo tengo en cuenta." }
 ];
 
-/* La voz del Chef. Un parrillero con veinte años de oficio: no es un
-   mayordomo ni un comediante. Sabe de comida, te lo explica en una línea
-   y no te hace perder tiempo. El criterio va adelante; el chiste, si cae,
-   cae solo. */
+/* La voz del Chef. Don Bo es el chef de la casa, especialista en cocina
+   a fuego —brasa y horno de barro—: ni mayordomo ni comediante. Habla
+   poco, con cortesía y con precisión de oficio: dice qué te propone y
+   por qué, en una línea. Tutea, como se habla en Uruguay, pero no usa
+   chicanas ni muletillas de mostrador. El criterio va adelante y no hay
+   chiste: si algo resulta simpático, es por la claridad. */
 const VOZ = {
   esperas:[
     "Dejame ver.", "Anotado.", "Eso me sirve.", "Bien.",
-    "Ya sé por dónde va esto.", "Esperá, que lo pienso bien.",
+    "Ya sé por dónde va esto.", "Un momento, lo pienso bien.",
     "Eso me cambia la entrada.", "Entiendo por dónde vas.",
     "Con eso afino más.", "Seguimos."
   ],
   cierres:[
-    "Cualquier cosa me preguntás. Para eso estoy.",
-    "No es adivinanza: es que hace veinte años que miro comer gente.",
-    "Pedilo tranquilo.",
-    "Después me contás qué tal salió.",
-    "Si te gustó, la próxima ya sé por dónde arrancar."
+    "Cualquier duda, el mozo la consulta conmigo en la cocina.",
+    "No es intuición: es oficio.",
+    "Podés pedirlo con confianza.",
+    "Que lo disfrutes.",
+    "La próxima vez ya sé por dónde empezar."
   ]
 };
 /* ═══════════════════════════════════════════════════════════════════
@@ -3512,9 +3510,9 @@ const PERFIL_VINO = {
   queso:    { color:"tinto",     cuerpo:6, tanino:5, acidez:7, dulzor:1,
               razon:"el queso derretido necesita algo que corte, si no se hace pesado enseguida" },
   vegetal:  { color:"blanco",    cuerpo:4, tanino:2, acidez:7, dulzor:0,
-              razon:"con verduras no hace falta artillería: algo fresco las acompaña mejor" },
+              razon:"con verduras no hace falta un vino potente: algo fresco las acompaña mejor" },
   dulce:    { color:"blanco",    cuerpo:5, tanino:0, acidez:6, dulzor:8,
-              razon:"con el postre el vino tiene que ser más dulce que el plato, si no sabe a vinagre" }
+              razon:"con el postre el vino tiene que ser más dulce que el plato; si no, se vuelve agrio" }
 };
 
 /* Un vino se puntúa contra el perfil, no contra la persona. La persona ya
@@ -3646,7 +3644,7 @@ function elegirVino(plato, f, rnd, punto, colorForzado, vector){
   // La razón del perfil habla del color que pide el plato; si la persona
   // pidió el otro, esa razón contradice lo que se le sirve.
   const razon = colorForzado && colorForzado !== o.colorPlato
-    ? `pediste ${colorForzado}, y de los ${colorForzado}s de la carta éste es el que mejor se banca este plato`
+    ? `pediste ${colorForzado}, y de los ${colorForzado}s de la carta éste es el que mejor acompaña este plato`
     : perfil.razon;
   return { plato: rank[0].plato, razon };
 }
@@ -3729,7 +3727,7 @@ const R_SIN_QUESO = {
   otro:    "el plato ya trae su queso, así que para empezar vamos para otro lado",
 };
 const R_PIZZA = {
-  vegetal: "pizza y fainá: es la que se pide en cualquier pizzería de acá, y por algo",
+  faina:   "pizza y fainá: el clásico de las pizzerías uruguayas, y con razón",
   otro:    "algo para picar mientras sale del horno de barro, que no le compita a la pizza"
 };
 const R_PASTA = {
@@ -3841,7 +3839,9 @@ GRUPOS_ENTRADA.forEach(g => g.para.forEach(id => {
 
 function razonEntrada(grupo, entrada){
   const r = grupo.razon || {};
-  return r[entrada.proteina] || r.otro || "";
+  // la razón puede ser de un plato puntual (la fainá antes de la pizza),
+  // de la proteína de la entrada, o general para el grupo
+  return r[entrada.id] || r[entrada.proteina] || r.otro || "";
 }
 
 function elegirEntrada(principal, permitidos, v, f, rnd){
@@ -3933,11 +3933,11 @@ function recomendar(respuestas, preguntas, opciones){
   let poolPrincipal = principales, aviso = null;
   if (poolPrincipal.length === 0){
     poolPrincipal = paraEmpezar;
-    aviso = "De los platos fuertes no te sirve nada de lo que me pediste. Te armo desde las entradas, que salen igual de bien.";
+    aviso = "Con lo que me pediste, ningún plato principal encaja. Te propongo una comida a partir de las entradas.";
   }
   if (poolPrincipal.length === 0){
     poolPrincipal = permitidos.filter(p => tipoDe(p) !== "bebida" && tipoDe(p) !== "postre");
-    aviso = "Con todo lo que me dijiste me queda poca cocina. Te doy lo que sí puedo y el resto lo arreglamos hablando.";
+    aviso = "Con todo lo que me dijiste, las opciones son pocas. Te propongo lo que sí es posible; el resto, consultalo con el mozo.";
   }
   if (poolPrincipal.length === 0) return null;   // la vista lo maneja con una invitación
 
@@ -4078,15 +4078,15 @@ function meritaVino(principal){
 
 const PREF_BEBIDA = [
   { id:"maridaje",    texto:"Lo que vaya con el plato", emo:"🙇",
-    dice:"Esa es la respuesta que me deja hacer mi trabajo." },
+    dice:"Perfecto. Elijo yo el maridaje para este plato." },
   { id:"tinto",       texto:"Vino tinto",  emo:"🍷",
     dice:"Entonces te busco el tinto que mejor le queda a este plato." },
   { id:"blanco",      texto:"Vino blanco", emo:"🥂",
-    dice:"Con el calor de acá afuera, es buena decisión. Te busco el que va." },
+    dice:"Con este calor, buena decisión. Te busco el que mejor acompaña." },
   { id:"cerveza",     texto:"Cerveza",     emo:"🍺",
-    dice:"La que no se pelea con nada de esta carta." },
+    dice:"Bien. Elijo la que mejor acompaña este plato." },
   { id:"sin-alcohol", texto:"Algo sin alcohol", emo:"🧃",
-    dice:"Hay con qué. No te voy a dar agua y listo." }
+    dice:"Hay buenas opciones; no te voy a ofrecer solo agua." }
 ];
 
 function sumarCuenta(r){
@@ -4164,7 +4164,7 @@ function aplicarBebida(r, pref){
    y ofrece el cambio. No lo cambia solo: el que decide qué come es el que
    se lo va a comer.                                                    */
 const PUNTOS = [
-  { id:"jugoso", texto:"Jugoso",      emo:"🔴", dice:"Como corresponde. Así el corte da todo lo que tiene." },
+  { id:"jugoso", texto:"Jugoso",      emo:"🔴", dice:"Es como mejor se expresa el corte." },
   { id:"punto",  texto:"A punto",     emo:"🟠", dice:"El punto que pide casi todo el mundo, y con razón." },
   { id:"cocido", texto:"Bien cocido", emo:"🟤", dice:"Se hace, sin problema. Sólo hay que elegir bien el corte." }
 ];
@@ -4192,9 +4192,9 @@ function aplicarPunto(r, punto){
     if (aguanta){
       r.cambioSugerido = {
         plato: aguanta,
-        razon: `Te lo digo antes y no después: ${r.principal.nombre.toLowerCase()} bien cocido se pone duro, ` +
-               `es un corte que vive del jugo. Si lo querés así, andá a ${aguanta.nombre.toLowerCase()}, ` +
-               `que aguanta el punto sin ponerse una suela.`
+        razon: `Te lo aviso antes: ${r.principal.nombre.toLowerCase()} bien cocido se endurece, ` +
+               `porque es un corte que vive de su jugo. Si lo preferís así, te sugiero ${aguanta.nombre.toLowerCase()}, ` +
+               `que aguanta ese punto sin perder textura.`
       };
     }
   }
@@ -4290,17 +4290,17 @@ function lineaDeEje(v){
   const alto = v[eje] >= 5;
   const lineas = {
     intensidad: [ "Sin estridencias: lo que buscás es que se entienda el producto.",
-                  "Sabor fuerte, que es lo que mejor hace esta cocina." ],
+                  "Sabor intenso, que es donde esta cocina se luce." ],
     untuosidad: [ "Limpio y sin grasa de más, que es como lo vas a disfrutar.",
-                  "Graso en el buen sentido. Ahí está el gusto." ],
-    acidez:     [ "Redondo, sin filo. No necesitás que nada te corte nada.",
-                  "Con filo y frescura, que te va a limpiar la boca entre bocado y bocado." ],
+                  "Untuoso, en el mejor sentido: ahí está el sabor." ],
+    acidez:     [ "Redondo y sin aristas: no necesitás que nada lo corte.",
+                  "Con acidez y frescura, para limpiar el paladar entre bocado y bocado." ],
     aventura:   [ "Sin experimentos. Lo bien hecho de siempre.",
-                  "Esto no lo pide casi nadie. Vos sí, y por eso te lo doy." ],
-    social:     [ "Este plato es tuyo y no se comparte.",
-                  "Esto se pone en el medio y se come entre todos." ],
+                  "No es de lo que más se pide, y justamente por eso te lo propongo." ],
+    social:     [ "Es un plato para vos, no para compartir.",
+                  "Es para poner al centro y compartir." ],
     dulce:      [ "Salado hasta el final, que es donde estás cómodo.",
-                  "Y sí: vos cerrás con algo dulce. Ya lo tengo anotado." ]
+                  "Y sé que vas a cerrar con algo dulce: está previsto." ]
   };
   return lineas[eje][alto ? 1 : 0];
 }
@@ -4322,20 +4322,22 @@ function vozPrincipal(r, rnd){
   const suelto = eco ? esc(eco.eco.replace(/^que /, "")) : null;
 
   const aperturas = suelto ? [
-    `${vos}con eso de que ${suelto} ya no tengo mucho que pensar.`,
-    `${vos}lo que me contaste apunta todo para el mismo lado.`,
-    `${vos}no es corazonada: me dijiste que ${suelto}, y de ahí sale esto.`
+    `${vos}me dijiste que ${suelto}, y eso define mucho.`,
+    `${vos}todo lo que me contaste apunta en la misma dirección.`,
+    `${vos}no es intuición: me dijiste que ${suelto}, y de ahí parte esta recomendación.`
   ] : [
-    `${vos}me diste poco, pero con poco también se trabaja.`
+    `${vos}me contaste poco, pero alcanza para orientarte.`
   ];
   const cierres = [
-    `Va ${nombre}.`,
-    `Te toca ${nombre}, y lo firmo.`,
+    `Te recomiendo ${nombre}.`,
+    `Mi recomendación es ${nombre}.`,
     `${nombre}. Es lo que yo pediría en tu lugar.`,
-    `Con eso, ${nombre}.`
+    `Por eso, ${nombre}.`
   ];
+  // sin nombre adelante, la frase arranca en minúscula: se corrige acá
+  const apertura = aperturas[Math.floor(rnd() * aperturas.length)];
   return [
-    aperturas[Math.floor(rnd() * aperturas.length)],
+    apertura.charAt(0).toUpperCase() + apertura.slice(1),
     cierres[Math.floor(rnd() * cierres.length)],
     razonDelPlato(r),
     esDestacado(r.principal) ? "Y esta semana es el destacado de la casa." : "",
@@ -4348,15 +4350,15 @@ function vozPrincipal(r, rnd){
 function razonDelPlato(r){
   const e = r.principal.ejes;
   if (e.intensidad >= 9)  return r.principal.categoria === "parrilla"
-                                   ? "Es de lo más sabroso que sale de esa parrilla."
+                                   ? "Es de lo más sabroso que sale de nuestra parrilla."
                                    : "Es de lo más sabroso que sale de esta cocina.";
-  if (e.untuosidad >= 9)  return "Es graso en el buen sentido, y por eso lo que va al lado tiene que cortar.";
-  if (e.aventura >= 8)    return "No lo pide casi nadie, y ahí está la gracia.";
+  if (e.untuosidad >= 9)  return "Es untuoso, y por eso lo que lo acompaña tiene que aportar frescura.";
+  if (e.aventura >= 8)    return "Es de los menos pedidos, y ahí está su encanto.";
   if (e.acidez >= 7)      return "Limpio y fresco, que con el sol de afuera se agradece.";
-  if (e.social >= 8)      return "De los que se ponen en el medio y desaparecen en cinco minutos.";
-  if (r.principal.categoria === "parrilla") return "Sale de la brasa, que es lo que mejor hace esta cocina.";
+  if (e.social >= 8)      return "Es para poner al medio y compartir: en la mesa se disfruta más.";
+  if (r.principal.categoria === "parrilla") return "Sale de la brasa, la especialidad de esta cocina.";
   if (r.principal.categoria === "horno")    return "Sale del horno de barro, que acá no es un detalle.";
-  return "Es de los que no fallan.";
+  return "Es una apuesta segura.";
 }
 
 /* La entrada tiene que justificarse sola: es lo primero que llega, lo que
@@ -4370,20 +4372,20 @@ function vozEntrada(r){
 
 function vozBebida(r){
   if (r.bebida && r.bebida.id === "limonada-menta")
-    return "Limonada natural con menta: rica, fresca y hecha acá. Con este sol, no hay nada mejor.";
+    return "Limonada natural con menta, hecha en la casa: rica y fresca. Con este sol, no hay nada mejor.";
   if (r.razonBebida){
     const t = r.razonBebida;
     return t.charAt(0).toUpperCase() + t.slice(1) + ".";
   }
-  if (r.bebida.contiene.indexOf("alcohol") !== -1) return "Para acompañar sin taparle el gusto al plato.";
-  if (r.vector.acidez >= 6.5) return "Bien fría. Con ese plato la necesitás.";
-  return "Va con eso y no se pelea con nada.";
+  if (r.bebida.contiene.indexOf("alcohol") !== -1) return "Acompaña sin tapar el sabor del plato.";
+  if (r.vector.acidez >= 6.5) return "Bien fría, para acompañar ese plato.";
+  return "Acompaña bien y no compite con el plato.";
 }
 
 function vozPostre(r){
   const pocasGanas = r.vector.dulce < 4.6;
-  if (pocasGanas) return "Por si alguno de la mesa afloja. Vos ya me dijiste que no sos de dulce.";
-  return "Y si llegás con lugar, esto es lo que te va.";
+  if (pocasGanas) return "Por si alguien en la mesa quiere algo dulce. Ya sé que vos no sos de dulce.";
+  return "Y si te queda lugar, este es el postre que te propongo.";
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -4446,6 +4448,7 @@ function platosVisibles(){
     }
     if (!q) return true;
     const heno = (p.nombre + " " + p.descripcion + " " + p.tags.join(" ") + " " +
+                  p.tags.map(etiqueta).join(" ") + " " +
                   (p.sub || "") + " " + catDe(p.categoria).nombre).toLowerCase();
     return q.split(/\s+/).every(t => heno.includes(t));
   });
@@ -4454,6 +4457,11 @@ function platosVisibles(){
 // Los tres primeros chips salen de `apto`; si el mismo concepto está
 // escrito a mano en tags[] no se repite.
 const YA_DICHO = ["vegetariano","sin tacc","para compartir","para la mesa"];
+/* Las etiquetas son nuestras, no de la carta impresa, y algunas nacieron
+   como notas de trabajo. Se muestran con el tono de la carta; el dato
+   no cambia, y la búsqueda encuentra las dos formas. */
+const ETIQUETAS = { "distinto":"para descubrir", "de acá":"de Uruguay", "de mar":"del mar" };
+const etiqueta = t => ETIQUETAS[t] || t;
 
 /* ── LAS FOTOS ────────────────────────────────────────────────────────
    Una foto por plato, en una carpeta al lado del archivo, nombrada con el
@@ -4568,7 +4576,7 @@ function tarjetaPlato(p){
   p.tags
     .filter(t => YA_DICHO.indexOf(t.toLowerCase()) === -1)
     .filter(t => !p.vino || t === "dulce")
-    .forEach(t => chips.push(`<span class="tag">${esc(t)}</span>`));
+    .forEach(t => chips.push(`<span class="tag">${esc(etiqueta(t))}</span>`));
   const cepa = p.vino
     ? `<p class="plato__desc" style="margin-top:2px"><b>${esc(p.vino.cepa)}</b> · ${esc(p.vino.color)}${p.porCopa ? " · por copa" : ""}</p>`
     : "";
@@ -4603,15 +4611,15 @@ function pintarCarta(){
   $("#h-carta").textContent = S.soloNinos ? "La carta de los chicos" : "La carta";
   const vis = platosVisibles();
   const cont = $("#lista-carta");
-  $("#conteo").textContent = vis.length === 1 ? "1 cosa para pedir" : vis.length + " cosas para pedir";
+  $("#conteo").textContent = vis.length === 1 ? "1 opción" : vis.length + " opciones";
   $("#q-limpiar").hidden = !S.q;
 
   if (vis.length === 0){
     cont.innerHTML = `<div class="vacio">
       <div class="vacio__sello"><svg class="sello sello--chico" style="color:var(--onda)" aria-hidden="true"><use href="#sello"/></svg></div>
-      <h3>Por acá no hay nada</h3>
-      <p>Probá con otra palabra, o sacá un filtro y mirá la carta entera. Está buena.</p>
-      <button class="btn btn--marino" id="reset-carta">Ver todo de nuevo</button>
+      <h3>No encontramos nada con esa búsqueda</h3>
+      <p>Probá con otra palabra o quitá algún filtro.</p>
+      <button class="btn btn--marino" id="reset-carta">Ver la carta completa</button>
     </div>`;
     $("#reset-carta").addEventListener("click", () => {
       S.q = ""; S.cat = "todas"; S.filtros.clear();
@@ -4648,7 +4656,7 @@ function pintarCarta(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   EL VASCO — el parrillero
+   EL VASCO — el chef de la casa
    Va inline y no con <use>: <use> arma un shadow tree y `display` no se
    hereda, así que desde afuera no se pueden prender y apagar los gestos.
    La cabeza es una sola; ojos, cejas y boca son capas que se cambian.
@@ -4659,34 +4667,38 @@ function pintarCarta(){
    no cambia nada de lo que se ve. Lo que se ve y se escucha sale de
    CHEF y KID, así que un cambio de nombre se hace acá y en ningún otro
    lado. */
-const CHEF = { nombre: "Don Bo", corto: "Don Bo" };
+const CHEF = { nombre: "Don Bo", corto: "Don Bo", oficio: "chef de la casa" };
 
+/* Chef de la casa, no parrillero: chaqueta cruzada con dos filas de
+   botones y cuello alto, gorro de cocinero plisado, bigote prolijo. Sin
+   pinzas ni brazo que se mueve: un chef de oficio se presenta quieto. */
 const VASCO_CUERPO = `
-  <g class="v-brazo">
-    <path d="M64 210 Q38 196 42 164" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-    <g class="v-pinza">
-      <path d="M42 166 Q34 140 33 122" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-      <path d="M42 166 Q46 140 50 124" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="42" cy="167" r="5" fill="currentColor"/>
-    </g>
-  </g>
   <rect x="88" y="140" width="34" height="46" rx="14" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="6"/>
   <path d="M46 240 Q49 199 80 186 L130 186 Q161 199 164 240 Z" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M78 192 L132 192 L137 240 L73 240 Z" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
-  <rect x="88" y="208" width="34" height="22" rx="3" fill="var(--arena)" stroke="currentColor" stroke-width="4"/>`;
+  <path d="M96 196 Q120 206 122 240" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M82 182 Q105 194 128 182 L130 194 Q105 207 80 194 Z" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="currentColor">
+    <circle cx="94" cy="214" r="3.6"/><circle cx="96" cy="230" r="3.6"/>
+    <circle cx="136" cy="214" r="3.6"/><circle cx="138" cy="230" r="3.6"/>
+  </g>`;
 
 const VASCO_CARA = `
   <ellipse cx="55" cy="102" rx="9" ry="12" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="5"/>
   <ellipse cx="155" cy="102" rx="9" ry="12" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="5"/>
   <path d="M58 90 Q58 42 105 42 Q152 42 152 90 Q152 146 105 150 Q58 146 58 90 Z"
         fill="var(--marino-hondo)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M52 57 Q56 20 105 20 Q154 20 158 57 Z" fill="currentColor"/>
-  <path d="M46 58 Q105 48 164 58 Q105 70 46 58 Z" fill="currentColor"/>
-  <circle cx="105" cy="20" r="6" fill="currentColor"/>
+  <path d="M66 46 C44 34 46 -6 74 -2 C82 -20 128 -20 136 -2 C164 -6 166 34 144 46 Z"
+        fill="var(--marino-hondo)" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+    <path d="M84 44 Q80 22 86 0"/><path d="M105 44 V-6"/><path d="M126 44 Q130 22 124 0"/>
+  </g>
+  <rect x="62" y="42" width="86" height="16" rx="5" fill="currentColor"/>
   <path d="M105 104 Q98 120 108 123" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
 
 /* Cada capa lleva UNA sola clase de gesto: si una capa tuviera dos, las
-   dos reglas de display pelearían y ganaría la última siempre. */
+   dos reglas de display pelearían y ganaría la última siempre. Son cuatro
+   y medidos: un chef de oficio no guiña ni se ríe a carcajadas, escucha,
+   piensa, asiente y presenta el plato. */
 const VASCO_GESTOS = `
   <g class="v-ojos">
     <g class="v-g v-ojos-abiertos">
@@ -4695,68 +4707,38 @@ const VASCO_GESTOS = `
       <circle cx="83" cy="98" r="3.8" fill="currentColor"/>
       <circle cx="129" cy="98" r="3.8" fill="currentColor"/>
     </g>
-    <g class="v-g v-ojos-guino">
-      <path d="M72 98 Q82 90 92 98" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-      <circle cx="128" cy="97" r="10" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="4.5"/>
-      <circle cx="129" cy="98" r="4.2" fill="currentColor"/>
-    </g>
-    <g class="v-g v-ojos-grandes">
-      <circle cx="82" cy="96" r="13" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="4.5"/>
-      <circle cx="128" cy="96" r="13" fill="var(--marino-hondo)" stroke="currentColor" stroke-width="4.5"/>
-      <circle cx="82" cy="96" r="4.6" fill="currentColor"/>
-      <circle cx="128" cy="96" r="4.6" fill="currentColor"/>
-    </g>
-    <g class="v-g v-ojos-entrecerrados">
-      <path d="M72 101 Q82 93 92 101" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M118 101 Q128 93 138 101" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-    </g>
-    <g class="v-g v-ojos-felices">
-      <path d="M71 102 Q82 89 93 102" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-      <path d="M117 102 Q128 89 139 102" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    <g class="v-g v-ojos-bajos">
+      <path d="M72 99 Q82 104 92 99" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M118 99 Q128 104 138 99" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
     </g>
   </g>
   <g class="v-cejas">
     <g class="v-g v-cejas-normal">
-      <path d="M69 80 Q82 74 95 79" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M115 79 Q128 74 141 80" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M69 80 Q82 75 95 79" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M115 79 Q128 75 141 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
     </g>
     <g class="v-g v-cejas-una">
-      <path d="M69 83 Q82 78 95 82" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M115 74 Q128 67 141 76" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M69 82 Q82 78 95 81" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M115 77 Q128 71 141 77" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
     </g>
-    <g class="v-g v-cejas-alta">
-      <path d="M69 84 Q82 80 95 84" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M113 72 Q128 63 143 74" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-    </g>
-    <g class="v-g v-cejas-arriba">
-      <path d="M67 74 Q82 65 97 74" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M113 74 Q128 65 143 74" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-    </g>
-    <g class="v-g v-cejas-caidas">
-      <path d="M69 76 Q82 84 95 88" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M115 88 Q128 84 141 76" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-    </g>
-    <g class="v-g v-cejas-contento">
-      <path d="M69 78 Q82 71 95 77" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M115 77 Q128 71 141 78" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+    <g class="v-g v-cejas-serenas">
+      <path d="M69 82 Q82 79 95 81" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M115 81 Q128 79 141 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
     </g>
   </g>
   <g class="v-boca">
-    <g class="v-g v-boca-suave"><path d="M92 139 Q105 145 118 139" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
-    <g class="v-g v-boca-torcida"><path d="M90 140 Q105 148 122 134" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
-    <g class="v-g v-boca-o"><ellipse cx="105" cy="140" rx="9" ry="8" fill="currentColor"/></g>
-    <g class="v-g v-boca-ondulada"><path d="M92 141 Q98 135 105 141 Q112 147 118 141" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
-    <g class="v-g v-boca-risa"><path d="M87 133 Q105 153 123 133 Z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></g>
+    <g class="v-g v-boca-recta"><path d="M95 140 Q105 142 115 140" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="v-g v-boca-suave"><path d="M93 139 Q105 145 117 139" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g>
   </g>
   <path class="v-bigote"
-        d="M105 120 Q88 114 74 120 Q62 126 68 134 Q76 141 90 134 Q99 129 105 126
-           Q111 129 120 134 Q134 141 142 134 Q148 126 136 120 Q122 114 105 120 Z"
+        d="M105 121 Q94 115 83 119 Q74 123 78 129 Q86 133 96 127 Q101 124 105 124
+           Q109 124 114 127 Q124 133 132 129 Q136 123 127 119 Q116 115 105 121 Z"
         fill="currentColor"/>`;
 
 /* Devuelve el dibujo entero listo para meter en el DOM. */
 function vascoHTML(clase, gesto){
-  return `<svg class="vasco ${clase}" viewBox="0 0 210 240" data-gesto="${gesto || "saludo"}"
-               role="img" aria-label="${CHEF.nombre}, el parrillero">
+  return `<svg class="vasco ${clase}" viewBox="0 -24 210 264" data-gesto="${gesto || "saludo"}"
+               role="img" aria-label="${esc(CHEF.nombre)}, ${esc(CHEF.oficio)}">
       <g class="v-cuerpo">${VASCO_CUERPO}</g>
       <g class="v-cabeza">${VASCO_CARA}${VASCO_GESTOS}</g>
     </svg>`;
@@ -4833,17 +4815,17 @@ function gestoKid(g){ $$(".tito").forEach(v => v.setAttribute("data-gesto", g));
    cuesta nada— pero dejó de cargar a nadie. Lo que dice al recibirte
    ahora habla de comida, que es de lo que sabe.                       */
 const SALUDOS = [
-  n => `${n}. Bien. Contame cómo venís y te armo algo.`,
-  n => `${n}, un gusto. Dejame hacerte unas preguntas y después hablamos de comida.`,
-  n => `Sentate, ${n}. Esto lleva un minuto y vale la pena.`,
-  n => `${n}. Vamos a ver qué tenés ganas de comer hoy, que no siempre es lo mismo.`
+  n => `${n}, un gusto. Contame cómo te gusta comer y te propongo la mesa.`,
+  n => `${n}, gracias por venir. Unas preguntas breves y te recomiendo qué pedir.`,
+  n => `${n}, esto lleva un minuto y vale la pena.`,
+  n => `${n}, veamos qué tenés ganas de comer hoy, que no siempre es lo mismo.`
 ];
 
 const normalizar = t => t.toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
 function bromaNombre(nombre){
-  if (!nombre) return "Sin nombre, entonces. No hace falta: con lo que me contés alcanza.";
+  if (!nombre) return "No hace falta el nombre: con lo que me cuentes alcanza.";
   const limpio = nombre.trim();
   return SALUDOS[limpio.length % SALUDOS.length](limpio);
 }
@@ -4852,9 +4834,9 @@ function bromaNombre(nombre){
    para hacer un chiste, sino para que se note que el chef está mirando. */
 function bromaMesa(nombres){
   const limpios = nombres.filter(Boolean);
-  if (nombres.length >= 8) return `${nombres.length} personas. Esto ya es una mesa larga, así que pedí para el medio.`;
+  if (nombres.length >= 8) return `${nombres.length} personas: una mesa larga. Por eso pensé con cuidado lo que va al centro.`;
   if (nombres.length === 2) return "De a dos se come mejor: se pide una cosa cada uno y se prueban las dos.";
-  if (limpios.length === 0) return "Sin nombres, pero con la mesa resuelta igual.";
+  if (limpios.length === 0) return "La mesa está resuelta.";
   return null;
 }
 
@@ -5277,8 +5259,8 @@ function pantallaModo(){
   const dice = S.nombre
     ? bromaNombre(S.nombre)
     : (Memoria.ultimoPlato()
-        ? "Vos ya estuviste acá. Me acuerdo."
-        : "Sentate. Soy " + CHEF.nombre + " y hace veinte años que estoy atrás de esta parrilla.");
+        ? "Qué bueno tenerte de vuelta."
+        : "Bienvenidos. Soy " + CHEF.nombre + ", " + CHEF.oficio + ". Mi especialidad es la cocina a fuego: la brasa y el horno de barro.");
 
   panel().innerHTML = `<div class="modo">
     <div class="presenta">
@@ -5289,17 +5271,17 @@ function pantallaModo(){
       </div>
     </div>
     ${recuerdoHTML()}
-    <h2 class="modo__titulo">Contame cómo comés<br>y te digo qué pedir.</h2>
-    <p class="modo__texto">Son preguntas de comida: qué te gusta, cómo lo querés, qué olor te da hambre. Con eso te armo la mesa entera, desde la entrada hasta con qué bajarla.</p>
+    <h2 class="modo__titulo">Contame qué te gusta<br>y te recomiendo qué pedir.</h2>
+    <p class="modo__texto">Son preguntas sobre comida: qué te gusta, cómo lo preferís, qué aroma te abre el apetito. Con eso te propongo la mesa completa: entrada, plato principal, qué tomar y postre.</p>
 
     ${S.nombre ? "" : `<div class="nombre">
-      <label class="nombre__label" for="mi-nombre">Antes que nada: ¿cómo te digo?</label>
+      <label class="nombre__label" for="mi-nombre">Antes de empezar: ¿cómo te llamás?</label>
       <div class="campo">
         <input id="mi-nombre" type="text" maxlength="24" autocomplete="given-name"
                placeholder="Tu nombre" enterkeyhint="done">
         <button class="btn btn--sol btn--chico" id="b-nombre">Listo</button>
       </div>
-      <button class="saltear" id="b-sin-nombre">Prefiero no decirte</button>
+      <button class="saltear" id="b-sin-nombre">Prefiero no decirlo</button>
     </div>`}
 
     <button class="tarjeta-modo" data-modo="express">
@@ -5307,7 +5289,7 @@ function pantallaModo(){
         <h3>Rápido</h3>
         <span class="tarjeta-modo__meta">${LARGO.express} preguntas</span>
       </span>
-      <p>Tenés hambre y no querés jugar. Menos de un minuto.</p>
+      <p>Para decidir rápido. Menos de un minuto.</p>
     </button>
 
     <button class="tarjeta-modo" data-modo="completo">
@@ -5315,7 +5297,7 @@ function pantallaModo(){
         <h3>Completo</h3>
         <span class="tarjeta-modo__meta">${LARGO.completo} preguntas</span>
       </span>
-      <p>Todavía no llegó nadie a la mesa. Acá te leo bien y afino hasta el vino.</p>
+      <p>Con más tiempo: afino el plato, la entrada y el maridaje.</p>
     </button>
 
     <button class="tarjeta-modo" data-modo="mesa">
@@ -5323,7 +5305,7 @@ function pantallaModo(){
         <h3>Armá la mesa</h3>
         <span class="tarjeta-modo__meta">Para varios</span>
       </span>
-      <p>Se pasan el celular y cada uno contesta tres cosas. Al final armo el pedido de todos y te digo cuánto sale por cabeza. Si vienen chicos, también.</p>
+      <p>Se pasan el celular y cada uno contesta tres preguntas. Al final propongo el pedido de toda la mesa, con el total y lo que corresponde por persona. Si vienen chicos, también.</p>
     </button>
 
     <button class="tarjeta-modo" data-modo="kid">
@@ -5371,7 +5353,7 @@ function recuerdoHTML(){
   const u = Memoria.ultimoPlato();
   if (!u) return "";
   return `<div class="recuerdo">
-      <p class="recuerdo__txt">La última vez te di <b>${esc(u.nombre)}</b>. ¿Repetimos o te la jugás?</p>
+      <p class="recuerdo__txt">La última vez te recomendé <b>${esc(u.nombre)}</b>. Hoy podemos repetir o probar algo distinto.</p>
     </div>`;
 }
 
@@ -5398,7 +5380,7 @@ async function pensando(forzada){
   const frase = forzada || VOZ.esperas[Math.floor(Math.random() * VOZ.esperas.length)];
   const div = document.createElement("div");
   div.className = "puntitos";
-  div.innerHTML = `<div class="dice__vasco">${vascoHTML("vasco--chico", forzada ? "chicana" : "pensando")}</div>
+  div.innerHTML = `<div class="dice__vasco">${vascoHTML("vasco--chico", forzada ? "asiente" : "pensando")}</div>
                    <div class="puntitos__caja"><i></i><i></i><i></i></div>
                    <span class="puntitos__frase">${esc(frase)}</span>`;
   panel().appendChild(div);
@@ -5482,7 +5464,7 @@ function cuerpoTexto(p, pie){
       <label class="solo-lectores" for="resp-texto">${esc(p.texto)}</label>
       <input id="resp-texto" type="text" maxlength="48" autocomplete="off" enterkeyhint="done"
              placeholder="${esc(p.placeholder || "Escribí acá")}" value="${esc(ya)}">
-      <button class="btn btn--sol" id="b-texto">Dale</button>
+      <button class="btn btn--sol" id="b-texto">Seguir</button>
     </div>` + pie(`<button class="saltear" id="b-saltear">Paso</button>`);
 }
 function conectarTexto(p){
@@ -5641,10 +5623,10 @@ function chisteDe(p, resp){
   const f = fmtDe(p);
   if (f === "texto"){
     const txt = String(resp || "").trim();
-    if (!txt) return "Te la guardaste. Está bien, no todos cuentan.";
+    if (!txt) return "No hace falta. Seguimos.";
     return p.chiste ? p.chiste.replace(/\{\}/g, txt) : null;
   }
-  if (f === "duplas") return "Rapidísimo. Eso también me dice algo.";
+  if (f === "duplas") return "Muy claro. Con esto ya entiendo tu paladar.";
   if (f === "deslizador"){
     const m = marcaDe(p, clamp(Number(resp), 0, 10));
     return m ? m.txt : null;
@@ -6510,7 +6492,7 @@ function pantallaMesa(){
       ${vascoHTML("vasco--grande", "saludo")}
       <div class="presenta__globo">
         <span class="presenta__nombre">${esc(CHEF.nombre)}</span>
-        ¿Cuántos grandes son? Decime bien, que de eso depende cuánto va al medio.
+        ¿Cuántos adultos son? De eso depende lo que va al centro de la mesa.
       </div>
     </div>
     <div class="cuantos" role="group" aria-label="Cuántos adultos son">
@@ -6518,7 +6500,7 @@ function pantallaMesa(){
         `<button class="cuantos__n" data-n="${n}">${n}</button>`).join("")}
     </div>
     <p class="modo__texto" style="margin-top:20px">
-      Se van pasando el celular. Cada uno contesta tres cosas y listo.</p>
+      Se van pasando el celular: cada uno contesta tres preguntas.</p>
   </div>`;
 
   $$(".cuantos__n").forEach(b => b.addEventListener("click", () => {
@@ -6540,7 +6522,7 @@ function pantallaNinos(){
       ${vascoHTML("vasco--grande", "saludo")}
       <div class="presenta__globo">
         <span class="presenta__nombre">${esc(CHEF.nombre)}</span>
-        ¿Y vienen chicos? Si hay, los atiende ${esc(KID.nombre)}, que para eso lo tengo.
+        ¿Vienen chicos? A ellos los atiende ${esc(KID.nombre)}, mi ayudante.
       </div>
     </div>
     <p class="mesa__paso">Cuántos chicos</p>
@@ -6549,7 +6531,7 @@ function pantallaNinos(){
         `<button class="cuantos__n" data-nn="${n}">${n === 0 ? "Ninguno" : n}</button>`).join("")}
     </div>
     <p class="modo__texto" style="margin-top:20px">
-      A cada uno le voy a pasar el celular un minuto. Si no quiere contestar, se saltea y yo le elijo igual.</p>
+      Cada uno tiene el celular un minuto. Si prefiere no contestar, se saltea y elijo yo.</p>
   </div>`;
 
   $$("[data-nn]").forEach(b => b.addEventListener("click", () => {
@@ -6577,8 +6559,8 @@ function turnoDe(i){
 function pintarPasa(i){
   const anterior = i > 0 ? M.comensales[i-1] : null;
   const dice = i === 0
-    ? "Empezá vos. Después se lo pasás al de al lado."
-    : `Listo${anterior && anterior.nombre ? ", " + anterior.nombre : ""}. Pasale el celular al que sigue.`;
+    ? "Empezá vos; después pasale el celular a quien sigue."
+    : `Gracias${anterior && anterior.nombre ? ", " + anterior.nombre : ""}. Pasale el celular a quien sigue.`;
 
   panel().innerHTML = `<div class="modo">
     <div class="presenta">
@@ -6593,10 +6575,10 @@ function pintarPasa(i){
         `<span class="mesa__punto ${k < i ? "hecho" : k === i ? "activo" : ""}"></span>`).join("")}
     </div>
     <div class="nombre">
-      <label class="nombre__label" for="mesa-nombre">¿Cómo te digo?</label>
+      <label class="nombre__label" for="mesa-nombre">¿Cómo te llamás?</label>
       <div class="campo">
         <input id="mesa-nombre" type="text" maxlength="24" placeholder="Tu nombre" enterkeyhint="go">
-        <button class="btn btn--sol" id="b-mesa-nombre">Dale</button>
+        <button class="btn btn--sol" id="b-mesa-nombre">Seguir</button>
       </div>
       <button class="saltear" id="b-mesa-anon">Paso del nombre</button>
     </div>
@@ -6881,7 +6863,7 @@ function dibujarVeredicto(r, conReveal){
       ${vascoHTML("vasco--grande", "veredicto")}
       <div class="presenta__globo">
         <span class="presenta__nombre">${esc(CHEF.nombre)}</span>
-        ${esc(S.nombre ? S.nombre + ", esto es lo tuyo." : "Esto es lo tuyo.")}
+        ${esc(S.nombre ? S.nombre + ", esta es mi recomendación." : "Esta es mi recomendación.")}
       </div>
     </div>
 
@@ -6891,7 +6873,7 @@ function dibujarVeredicto(r, conReveal){
 
     ${r.entrada ? `
     <div class="bloque">
-      ${titulo("Para arrancar")}
+      ${titulo("Para empezar")}
       <article class="ficha ficha--entrada">
         ${fotoHTML(r.entrada, "ficha")}
         <div class="ficha__cuerpo">
@@ -6918,14 +6900,14 @@ function dibujarVeredicto(r, conReveal){
     ${bloquePunto(r)}
 
     ${alt.length ? `<div class="bloque">
-      ${titulo("Si preferís ir para otro lado")}
+      ${titulo("Si preferís otra opción")}
       <div class="dupla">
         ${(() => { const u = new Set(); return alt.map(p => mini(p, lineaAlternativa(p, r, u))).join(""); })()}
       </div>
     </div>` : ""}
 
     <div class="bloque">
-      ${titulo(r.esVino ? "Para tomar, y por qué" : "Para tomar")}
+      ${titulo(r.esVino ? "Para acompañar, y por qué" : "Para acompañar")}
       ${bloqueQueTomas(r)}
       ${mini(r.bebida, vozBebida(r), r.esVino ? "mini--vino" : "")}
       ${r.vinoSugerido ? mini(r.vinoSugerido.plato,
@@ -6933,17 +6915,17 @@ function dibujarVeredicto(r, conReveal){
     </div>
 
     <div class="bloque bloque--tenue">
-      ${titulo("Y si llegás con lugar")}
+      ${titulo("Para cerrar")}
       ${mini(r.postre, vozPostre(r))}
       ${r.vinoPostre
         ? mini(r.vinoPostre.plato,
-               "Y si seguís con vino: éste es más dulce que el postre, que es la única manera de que no sepa a vinagre.",
+               "Si seguís con vino: éste es más dulce que el postre, como pide el maridaje para que no se vuelva agrio.",
                "mini--vino")
         : ""}
     </div>
 
     <div class="ticket">
-      <p class="ticket__txt">Todo junto, para que sepas dónde estás parado</p>
+      <p class="ticket__txt">Total estimado de la propuesta</p>
       <p class="ticket__monto">${precioTxt(r.total)}</p>
     </div>
 
@@ -6952,7 +6934,7 @@ function dibujarVeredicto(r, conReveal){
     <p class="burbuja" style="margin-top:26px">${esc(cierre)}</p>
 
     <div class="veredicto__acciones">
-      <button class="btn btn--sol" id="b-rehacer">Que me lea de nuevo</button>
+      <button class="btn btn--sol" id="b-rehacer">Empezar de nuevo</button>
       <button class="btn btn--linea" data-ir="carta">Ver la carta completa</button>
     </div>
   </div>`;
@@ -6981,7 +6963,7 @@ function dibujarVeredicto(r, conReveal){
     dibujarVeredicto(r, false);
   });
 
-  decir(vocativo() + "listo. Te toca " + r.principal.nombre + ".");
+  decir(vocativo() + "mi recomendación es " + r.principal.nombre + ".");
   const h = $(".ficha__nombre", panel());
   if (h && conReveal){ h.setAttribute("tabindex","-1"); h.focus({ preventScroll:true }); }
 }
@@ -7016,7 +6998,7 @@ function bloqueAlergias(alergias, contexto){
   // sería mentir, y justo acá no se puede.
   const cuerpo = contexto === "mesa"
     ? `<p>Lo que va al medio no lleva ${lista}, según la carta que tenemos cargada.
-       Los platos individuales de los demás sí pueden llevarlo, así que si se pasan cosas, ojo.
+       Los platos individuales de los demás sí pueden llevarlo, así que, si comparten, tengan cuidado.
        ${confirmar}</p>`
     : contexto === "nino"
     ? `<p>Lo que le di no lleva ${lista}, según la carta que tenemos cargada.
@@ -7087,7 +7069,7 @@ function bloquePunto(r){
   if (!r.pidePunto) return "";
   if (!r.punto){
     return `<div class="punto">
-      <p class="punto__pre">¿Y cómo la querés?</p>
+      <p class="punto__pre">¿En qué punto preferís la carne?</p>
       <div class="punto__ops" role="group" aria-label="Punto de la carne">
         ${PUNTOS.map(p => `<button class="punto__op" data-punto="${p.id}">
             <span class="punto__emo" aria-hidden="true">${p.emo}</span>
@@ -7102,7 +7084,7 @@ function bloquePunto(r){
     ${r.cambioSugerido ? `<div class="punto__aviso">
         ${esc(r.cambioSugerido.razon)}
         <div class="punto__cambiar">
-          <button class="btn btn--sol btn--chico" id="b-cambiar-corte">Dale, cambiámelo</button>
+          <button class="btn btn--sol btn--chico" id="b-cambiar-corte">Sí, cambiarlo</button>
         </div>
       </div>` : ""}
   </div>`;
@@ -7118,14 +7100,14 @@ function bloqueQueTomas(r){
   if (dicha)
     return `<div class="punto tomas"><p class="punto__dicho"><b>${esc(dicha.texto)}.</b> ${esc(dicha.dice)}</p></div>`;
   return `<div class="punto tomas">
-    <p class="punto__pre">¿Qué tomás con esto?</p>
+    <p class="punto__pre">¿Qué te gustaría tomar?</p>
     <div class="punto__ops" role="group" aria-label="Qué tomás">
       ${PREF_BEBIDA.map(p => `<button class="punto__op tomas__op" data-pref="${p.id}">
           <span class="punto__emo" aria-hidden="true">${p.emo}</span>
           <span class="punto__txt">${esc(p.texto)}</span>
         </button>`).join("")}
     </div>
-    <p class="tomas__pie">Si no me decís nada, va esto:</p>
+    <p class="tomas__pie">Si no elegís, te propongo esto:</p>
   </div>`;
 }
 
@@ -7149,9 +7131,9 @@ function cambiarPrincipal(r, plato){
 /* Para las que no traen descripción propia: una frase distinta cada vez,
    que si repiten las dos se ve la plantilla. */
 const FRASES_MEDIO = [
-  "Va al medio, para todos.",
-  "De esto conviene pedir dos si son muchos.",
-  "Que salga primero, que la parrilla tarda.",
+  "Al centro, para todos.",
+  "Si son muchos, conviene pedir dos.",
+  "Que salga primero, mientras se cocina lo demás.",
   "Para picar mientras se hace el resto."
 ];
 function lineaMedio(usadas){
@@ -7163,7 +7145,7 @@ function lineaMedio(usadas){
 /* ── EL PEDIDO DE LA MESA ──────────────────────────────────────────── */
 async function pintarVeredictoMesa(){
   panel().innerHTML = `<div class="chat"></div>`;
-  await pensando("Dejame ver cómo resuelvo esta mesa…");
+  await pensando("Un momento, estoy pensando la mesa…");
 
   const r = recomendarMesa(M.comensales, M.ninos);
   const chiste = bromaMesa(M.comensales.map(c => c.nombre));
@@ -7192,28 +7174,28 @@ async function pintarVeredictoMesa(){
       ${vascoHTML("vasco--grande", "veredicto")}
       <div class="presenta__globo">
         <span class="presenta__nombre">${esc(CHEF.nombre)}</span>
-        ${esc(chiste || "Esta mesa ya está resuelta. Siéntense que empiezo.")}
+        ${esc(chiste || "La mesa está pensada. Esta es mi propuesta.")}
       </div>
     </div>
 
     ${bloqueAlergias(r.alergias, "mesa")}
 
     <div class="bloque">
-      ${titulo("Al medio, y va primero")}
+      ${titulo("Al centro, para empezar")}
       ${(() => { const u = new Set();
                  return r.entradas.map(p => fila(p.nombre, p.descripcion || lineaMedio(u), p.precio, p)).join(""); })()}
       <p class="ficha__voz" style="margin-top:6px">${esc(r.entradaRazon.charAt(0).toUpperCase() + r.entradaRazon.slice(1))}.
-         Que salga esto antes que nada: la parrilla tarda y la mesa no puede estar vacía.</p>
+         Esto sale primero, mientras se cocina lo demás.</p>
     </div>
 
     <div class="bloque">
-      ${titulo("Uno para cada uno")}
+      ${titulo("Los platos")}
       ${r.platos.map((x, k) => {
         const quien = x.comensal.nombre || "Comensal " + (k + 1);
         if (x.plato) return fila(x.plato.nombre, quien, x.plato.precio, x.plato);
-        if (x.comeDelMedio) return fila("Come de lo que va al medio",
-          quien + " — con lo que no come es lo único que le sirve, y ya está pedido", 0, null);
-        return fila("Hablalo conmigo", quien + " — no me quedó nada que le sirva", 0, null);
+        if (x.comeDelMedio) return fila("Comparte lo del centro",
+          quien + " — con sus restricciones es lo que puede comer, y ya está pedido", 0, null);
+        return fila("Consultalo con el mozo", quien + " — la carta no tiene un plato que le sirva", 0, null);
       }).join("")}
     </div>
 
@@ -7221,7 +7203,7 @@ async function pintarVeredictoMesa(){
       ${titulo("Para los chicos")}
       ${r.platosNinos.map((x, k) => {
         const quien = x.nino.nombre || "Chico " + (k + 1);
-        if (!x.pedido) return fila("Hablalo conmigo", quien, 0, null);
+        if (!x.pedido) return fila("Consultalo con el mozo", quien, 0, null);
         const extras = [x.pedido.bebida, x.pedido.postre].filter(Boolean)
           .map(p => p.nombre.toLowerCase()).join(" y ");
         return fila(x.pedido.principal.nombre,
@@ -7232,30 +7214,30 @@ async function pintarVeredictoMesa(){
     </div>` : ""}
 
     <div class="bloque">
-      ${titulo("Para tomar")}
+      ${titulo("Para acompañar")}
       ${r.vino ? fila(
           r.vino.plato.nombre + (r.cuantosVinos > 1 ? ` × ${r.cuantosVinos}` : ""),
           r.vino.razon.charAt(0).toUpperCase() + r.vino.razon.slice(1) + ".",
           r.vino.plato.precio * r.cuantosVinos, r.vino.plato, "mini--vino") : ""}
       ${r.bebida ? fila(
           r.bebida.nombre + (r.cuantasBebidas > 1 ? ` × ${r.cuantasBebidas}` : ""),
-          r.compartir ? "Al medio, que alcanza para todos." : "Uno para cada uno.",
+          r.compartir ? "Al centro, para compartir." : "Uno por persona.",
           r.bebida.precio * r.cuantasBebidas, r.bebida) : ""}
     </div>
 
     <div class="bloque bloque--tenue">
-      ${titulo("Y si llegan con lugar")}
-      ${r.postres.map(p => fila(p.nombre, "Con varias cucharas.", p.precio, p)).join("")}
+      ${titulo("Para cerrar")}
+      ${r.postres.map(p => fila(p.nombre, "Para compartir.", p.precio, p)).join("")}
     </div>
 
     <div class="ticket">
-      <p class="ticket__txt">Toda la mesa · ${M.total} ${M.total === 1 ? "grande" : "grandes"}${
+      <p class="ticket__txt">Toda la mesa · ${M.total} ${M.total === 1 ? "adulto" : "adultos"}${
         M.ninos.length ? " y " + M.ninos.length + (M.ninos.length === 1 ? " chico" : " chicos") : ""}<br>
-        <b style="color:var(--papel)">${precioTxt(r.porCabeza)} por cabeza</b></p>
+        <b style="color:var(--papel)">${precioTxt(r.porCabeza)} por persona</b></p>
       <p class="ticket__monto">${precioTxt(r.total)}</p>
     </div>
 
-    <p class="burbuja" style="margin-top:24px">Si alguno se queja, decile que lo elegí yo.</p>
+    <p class="burbuja" style="margin-top:24px">Que disfruten la mesa.</p>
 
     <div class="veredicto__acciones">
       <button class="btn btn--sol" id="b-otra-mesa">Armar otra mesa</button>
@@ -7266,7 +7248,7 @@ async function pintarVeredictoMesa(){
   $("#chef-volver").onclick = () => pantallaModo();
   $("#b-otra-mesa").addEventListener("click", pantallaMesa);
   $$("[data-ir]", panel()).forEach(b => b.addEventListener("click", () => ir(b.dataset.ir)));
-  decir("Listo. La mesa sale " + precioTxt(r.total) + ", " + precioTxt(r.porCabeza) + " por cabeza.");
+  decir("La mesa sale " + precioTxt(r.total) + ", " + precioTxt(r.porCabeza) + " por persona.");
 }
 /* Último recurso: ni una sola cosa de la carta pasa los filtros duros.
    No se rompe ni se muestra vacío: se invita a hacer algo.          */
@@ -7299,9 +7281,9 @@ function pintarSinSalida(){
   panel().innerHTML = `<div class="veredicto reveal">
     <div class="vacio" style="background:transparent;border-color:rgba(255,255,255,.35)">
       <div class="vacio__sello"><svg class="sello sello--chico" style="color:rgba(255,255,255,.5)" aria-hidden="true"><use href="#sello"/></svg></div>
-      <h3 style="color:var(--papel)">Esto lo resolvemos hablando</h3>
-      <p style="color:var(--tinta-clara)">Con todo lo que no comés no me queda nada escrito en la carta.
-         Pedile al mozo que me llame y te armamos algo que no figura.</p>
+      <h3 style="color:var(--papel)">Lo resolvemos en persona</h3>
+      <p style="color:var(--tinta-clara)">Con tus restricciones, no hay un plato de la carta que pueda recomendarte.
+         Pedile al mozo que lo consulte en la cocina: podemos prepararte algo fuera de carta.</p>
       <button class="btn btn--sol" id="b-rehacer">Probar de nuevo</button>
     </div>
   </div>`;
@@ -7313,15 +7295,15 @@ function pintarSinSalida(){
    se ve la plantilla y se cae el personaje. */
 function lineaAlternativa(p, r, usadas){
   const razones = [];
-  if (esDestacado(p)) razones.push("Esta semana es el destacado de la casa. Si te tienta, es por acá.");
-  if (p.precio < r.principal.precio) razones.push("Lo mismo por menos plata. Sale igual de bien.");
-  if (p.ejes.intensidad >= 9)        razones.push("Si querés algo con más carácter que lo que te di.");
-  if (p.ejes.untuosidad <= 3)        razones.push("Si preferís algo más limpio y menos graso.");
-  if (p.ejes.acidez >= 7)            razones.push("Si con el calor de afuera querés algo que refresque.");
-  if (p.ejes.aventura >= 7)          razones.push("Esto lo pide poca gente. Si te la querés jugar, es por acá.");
-  if (p.apto.compartir)              razones.push("Este va al medio y lo comen todos.");
-  if (p.proteina !== r.principal.proteina) razones.push("Por si querés cambiar de proteína del todo.");
-  razones.push("La segunda opción, que acá también está muy bien resuelta.");
+  if (esDestacado(p)) razones.push("Es el destacado de la casa esta semana.");
+  if (p.precio < r.principal.precio) razones.push("Una opción más económica, igual de bien resuelta.");
+  if (p.ejes.intensidad >= 9)        razones.push("Si buscás algo con más carácter.");
+  if (p.ejes.untuosidad <= 3)        razones.push("Si preferís algo más liviano.");
+  if (p.ejes.acidez >= 7)            razones.push("Si con este calor buscás algo más fresco.");
+  if (p.ejes.aventura >= 7)          razones.push("Una opción menos conocida, para quien quiere descubrir.");
+  if (p.apto.compartir)              razones.push("Para poner al medio y compartir.");
+  if (p.proteina !== r.principal.proteina) razones.push("Si preferís cambiar de proteína.");
+  razones.push("Otra opción muy bien resuelta en esta cocina.");
   const libre = razones.find(t => !usadas.has(t)) || razones[razones.length - 1];
   usadas.add(libre);
   return libre;
@@ -7358,9 +7340,9 @@ function tarjetaHTML(r){
 /* La frase de la tarjeta es corta a propósito: tiene que leerse en una
    historia de Instagram a un metro de distancia. */
 function frasePostal(r){
-  if (r.entrada) return `Empezá por ${r.entrada.nombre.toLowerCase()}. Después hablamos.`;
+  if (r.entrada) return `Para empezar, ${r.entrada.nombre.toLowerCase()}. Lo demás, a su tiempo.`;
   const eco = elegirEcos(r.ecos, 1)[0];
-  return eco ? "Me dijiste " + eco + ". Con eso me alcanzó." : "Veinte años atrás de la parrilla no se discuten.";
+  return eco ? "Me dijiste " + eco + ". Con eso, la elección fue clara." : "Recomendación del chef de la casa.";
 }
 
 /* ── LA TARJETA, CONVERTIDA EN IMAGEN ──────────────────────────────────

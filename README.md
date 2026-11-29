@@ -82,7 +82,7 @@ Bofito, que es donde corresponde.
 **Todas las preguntas son sobre comida.** La mitad son directas —qué te
 pide el cuerpo, cómo te gusta que llegue la comida, hasta dónde llegás con
 el queso— y la otra mitad son sensoriales —qué olor te da hambre de golpe,
-qué te peleás en la mesa—. Las directas le dan al motor con qué acertar;
+qué no dejás pasar en la mesa—. Las directas le dan al motor con qué acertar;
 las sensoriales son las que hacen que la persona se sienta leída, y ahora
 deciden adentro de la cocina que eligió: qué corte, qué pasta, qué pizza.
 
@@ -104,16 +104,34 @@ mueve nada.
 
 El nombre es opcional, se pide una sola vez y no sale del celular.
 
-**Don Bo.** El chef tiene cara. Es un parrillero dibujado en SVG con la
-misma línea del sello —gorra, bigote, delantal, pinzas— y seis gestos que
-cambian solos según lo que está pasando. Respira y parpadea; con
+**Don Bo.** El chef tiene cara. Es el chef de la casa, especialista en
+cocina a fuego —brasa y horno de barro—, dibujado en SVG con la misma
+línea del sello: gorro de cocinero plisado, chaqueta cruzada con dos filas
+de botones, bigote prolijo. Antes era un parrillero de gorra, delantal y
+pinzas, que guiñaba el ojo y saltaba en el veredicto; no iba con un lugar
+fino. Ahora tiene cuatro gestos medidos —saluda, piensa, asiente y
+presenta el plato— y ninguno es un guiño ni una carcajada. Respira y
+parpadea; con
 `prefers-reduced-motion` se queda quieto. Va inline y no con `<use>`,
 porque `<use>` arma un shadow tree y `display` no se hereda: desde afuera
 no se podrían prender y apagar las capas de gesto.
 
-Su voz es la de alguien que sabe de comida, no la de un comediante: tutea,
-usa tu nombre y es cálido, pero no carga a nadie. El criterio va adelante
-y el chiste, si cae, cae solo.
+Su voz es la de un chef de oficio: cortés, sobria y precisa. Tutea, como
+se habla en Uruguay, y usa tu nombre, pero no usa chicanas ni muletillas
+de mostrador («dale», «te la jugás», «por menos plata»). Dice qué propone
+y por qué, en una línea, con vocabulario de cocina —el punto, la acidez,
+el maridaje— y sin chistes: si algo resulta simpático, es por la claridad.
+El campo `chiste` de cada opción conserva el nombre por compatibilidad,
+pero hoy es el comentario del chef.
+
+**La carta, en el mismo tono.** Sin rehacerla: los platos, los precios,
+las categorías y el diseño son los de la carta impresa. Cambió el texto de
+la interfaz —«Consultar al Chef», «En la carta», «N opciones», el estado
+vacío— y cómo se muestran tres etiquetas nuestras que habían nacido como
+notas de trabajo: «distinto» se ve como «para descubrir», «de acá» como
+«de Uruguay» y «de mar» como «del mar» (`ETIQUETAS`). El dato no cambia y
+la búsqueda encuentra las dos formas. Bofito sigue siendo lúdico: es para
+los chicos.
 
 **La entrada, definida plato por plato.** No se elige contra la persona: se
 elige contra lo que viene después, que es como se arma una comida. Una
@@ -149,7 +167,7 @@ bien. Además, algunas opciones sensoriales dicen para qué fuego va la persona
 (`fuego:"parrilla"`, `"horno"`, `"olla"`, `"sarten"`): el olor a brasa o a
 pan recién hecho, la carne cayendo a la parrilla, lo que hace famoso al
 lugar. Dos preguntas lo miden sin nombrarlo —dónde te encontramos en un
-almuerzo largo de domingo, y qué te peleás en la mesa— y son del mismo
+almuerzo largo de domingo, y qué no dejás pasar en la mesa— y son del mismo
 grupo, así que nunca entran juntas. Cada señal suma un poco a los platos
 de esa cocina (`FUEGO_DE`), y el veredicto lo cita sólo si el plato salió
 de ahí: «por eso te llevo al horno de barro y no a la parrilla». Con un
@@ -163,7 +181,7 @@ acidez del vino contra lo que pide el plato según su proteína y lo graso
 que sea. Por eso resuelve los casos que "carne tinto, pescado blanco" no
 cubre.
 
-**«¿Qué tomás con esto?»** La bebida se pregunta como el punto de la
+**«¿Qué te gustaría tomar?»** La bebida se pregunta como el punto de la
 carne: después de recomendar el plato, y sólo si el plato pide vino
 (`meritaVino`). Antes se preguntaba en la tanda, sin saber qué plato iba a
 salir, y al que contestaba «vino tinto» después le tocaba una ensalada. Si
@@ -293,7 +311,7 @@ pantallas atrás.
 
 **Lo que me dijiste.** El veredicto abre con las respuestas de la persona
 escritas, y debajo de cada una qué hizo el chef con ella: *«Que el olor a
-brasa te desarma — por eso te llevo a la parrilla y no al horno»*. Va
+brasa te abre el apetito — por eso te llevo a la parrilla y no al horno»*. Va
 arriba de la recomendación y no abajo, porque el orden importa: primero se
 demuestra que escuchaste y recién después se dice qué pedir. Al revés
 suena a que la recomendación ya estaba elegida y las preguntas eran
@@ -335,7 +353,7 @@ día que salga, sale completa. El reintento sin foto es automático.
 leer con el sol de frente, el problema número uno de una carta digital en
 un parador. El dictado de la carta en voz alta se sacó a pedido del local.
 
-**«Lo que hay», en el celular.** La fila de categorías de la portada sigue
+**«En la carta», en el celular.** La fila de categorías de la portada sigue
 más allá del borde y quien no desliza por su cuenta no se entera. Tiene
 tres pistas: el borde derecho se desvanece, un «Deslizá →» con la flecha
 que empuja, y una sola vez, cuando la fila entra en pantalla, los botones
