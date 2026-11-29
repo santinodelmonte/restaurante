@@ -29,7 +29,9 @@ No hace falta renombrar ni achicar nada a mano. Desde la raíz del repo:
 
     python3 docs/fotos.py cargar CARPETA_DE_LA_SESION --mapa fotos.csv
         Toma las fotos tal como salen de la cámara, las endereza, recorta
-        al centro las verticales, las lleva a 1.200 px de ancho, las
+        las verticales donde está el plato (la tabla ENCUADRES de
+        docs/fotos.py; una vertical que no está ahí se recorta al centro
+        y se avisa), las lleva a 1.200 px de ancho, las
         comprime a menos de 200 KB y las guarda acá con el id. Sin --mapa
         sirve igual si los archivos ya se llaman como el id.
         Con --destino OTRA_CARPETA se prueba sin tocar esta.
@@ -40,10 +42,8 @@ oficial se renombran solas (molleja-verdeo → mollejas-verdeo, flan-ddl
 → flan-casero, cafe → expreso…). Las de platos que salieron de la carta
 (calzones, vacío, rack de cordero, lemon pie…) se avisan y no se cargan.
 
-OJO — ojo-bife.jpg es una foto de banco de imágenes, puesta de muestra
-para ver el mecanismo andando. «cargar» la borra sola con la primera
-tanda de fotos reales: es de las cosas que el documento del cliente
-promete que salen.
+La foto de muestra de banco de imágenes (ojo-bife.jpg) ya se borró con la
+primera tanda real. Todas las que hay acá son del local.
 
 DÓNDE SE USA CADA FOTO
 ----------------------

@@ -21,9 +21,22 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       guarniciones:** cargadas como categorías propias.
 - [x] **Vinos:** actualizados a la carta nueva (65 etiquetas, precios nuevos,
       altas de Bo Fomento, Cerro del Toro, Fin del Mundo, Trumpeter, Rutini).
-- [x] **Menú de peques:** los 3 platos que decidió el local. Tito recomienda
-      sólo el plato; las preguntas de bebida y postre no entran mientras el
-      menú de peques no tenga bebida ni postre.
+- [x] **Menú de peques:** los 3 platos que decidió el local. Como no trae
+      bebida ni postre, Tito los saca de la carta general, de lo marcado
+      con `paraChicos`: licuados, jugos naturales, Salus Frutté y agua; y
+      brownie, massini, tarta frutal, flan, chajá, cheesecake, intenso y
+      mousse de chocolate (sin café ni licor: ópera y selva negra no). La
+      carta de los chicos muestra esos también. Revisar la lista con el local.
+- [x] **Fotos, primera tanda:** las 31 fotos marcadas ✅ en el Drive de Aura,
+      cargadas con `docs/fotos.py`. Eran verticales: se recortaron a 4:3.
+- [x] **Recortes revisados uno por uno** contra los originales: el recorte
+      al centro perdía el plato en varias (la Burger Bo Fomento quedaba con
+      la base cortada y medio cuadro de fondo). Cada foto tiene ahora su
+      encuadre en `ENCUADRES` de `docs/fotos.py`, así que volver a cargarlas
+      da el mismo resultado.
+- [ ] **Fotos en RAW:** Massini, Tarta frutal, Risotto de hongos y Cheesecake
+      están en `.cr2` de 25 MB y no se pueden bajar por el conector de Drive.
+      Pedir a Aura que las exporte en JPG.
 - [x] **Planilla de alérgenos para completar:**
       `docs/planilla-alergenos-bo-fomento.xlsx`, con nuestra lectura
       preliminar y las salsas de las pastas aparte.
@@ -44,7 +57,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 
 ## 2. Ajustar el motor contra la carta oficial
 
-- [x] **Vino después del plato:** «¿Qué tomás con esto?» aparece en el
+- [x] **Vino después del plato:** «¿Qué te gustaría tomar?» aparece en el
       veredicto sólo si el plato pide vino. El color pedido se respeta.
 - [x] **Entradas definidas a mano:** tabla por plato (`GRUPOS_ENTRADA`).
       Sólo las ensaladas no llevan entrada. Lo que
@@ -60,6 +73,14 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       pizza con ananá). Detalle en el README, «Calibración de los ejes».
 - [x] **Autotest y prueba de humo** con verificaciones para todo lo
       anterior, en verde.
+- [x] **Lectura del chef revisada:** el antojo y la proteína van en todas
+      las tandas; nueve preguntas flojas afuera; «nunca más» y «a los ocho
+      años» se leen. Con personas simuladas coherentes, la cocina correcta
+      pasó del 53% al 96% en el rápido. El destacado, si no sale de plato
+      fuerte, va de alternativa.
+- [x] **Carta:** letra nueva del chef (Fraunces), sin dictado de audio,
+      pista de deslizar en «En la carta», ícono en la pestaña y el pie de
+      precios sin la frase del viento.
 - [x] **Tito:** las opciones de «lo que más te gusta» apuntan a los tres
       platos reales.
 - [x] **Batería de pruebas del motor** (`docs/pruebas.js`): datos,
@@ -80,7 +101,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       qué se pide antes de cada plato.
 - [ ] **Banco de preguntas:** hoy son 30 rotativas más los 2 filtros (32);
       la propuesta prometía 35. Decidir si se suman 3 o se aclara.
-- [ ] **Frases** con la voz y el nombre definitivos del genio.
+- [x] **Frases** con la voz y el nombre definitivos del genio.
 - [ ] **Guarniciones:** hoy el chef no las recomienda. Evaluar sugerir una
       guarnición junto a los platos de parrilla, que en la carta van solos.
 
@@ -110,8 +131,11 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 ## 4. Identidad y genio
 
 - [ ] Ajustar la paleta, las tipografías y el sello con Aura, si hay cambios.
-- [ ] Ajustar la cara del genio y la de su ayudante a los nombres y la
-      personalidad definidos.
+- [x] **Don Bo, chef de la casa:** redibujado (gorro plisado, chaqueta
+      cruzada, sin pinzas ni guiño) y voz sobria de chef especialista en
+      cocina a fuego. El texto de la carta, en el mismo tono.
+- [ ] Validar con el local la personalidad nueva de Don Bo y si prefieren
+      que trate de «usted» en vez de tutear.
 - [ ] Rediseñar la tarjeta para compartir junto con Aura.
 - [ ] Diseñar el QR con arte propio para mesa, vidriera y bio de Instagram.
 
