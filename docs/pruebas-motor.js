@@ -431,21 +431,19 @@ function pruebasMotor(opciones){
     domingo: iDe("domingo", "olla"), salsa: iDe("salsa", "encima"), proteina: iDe("proteina", "verduras")
   }, (r, c) => c(["pastas","risottos"].indexOf(r.principal.categoria) !== -1, "no salió de la olla"));
 
-  // El antojo es lo único que la persona dijo con todas las letras: cada
-  // uno tiene que salir, también contra las señales de costado.
-  Object.keys(ANTOJO_DE).forEach(k => {
-    const q = PREGUNTAS.find(p => p.id === "antojo");
-    const i = q.opciones.findIndex(o => o.antojo === k);
-    persona(`el que tenía ganas de ${k}`, {
-      antojo: i, olor: iDe("olor", "brasa"), pelea: iDe("pelea", "asado")
-    }, (r, c) => c(antojoCumple(k, r.principal), `no le tocó ${k}`));
-  });
-  persona("el que tenía ganas de pizza y es celíaco", { restricciones: restr("celiaquía") }, (r, c) => {
-    const q = PREGUNTAS.find(p => p.id === "antojo");
-    const f = leerFiltros({ restricciones: restr("celiaquía") }, [pReq]);
-    const ofrecidas = opcionesPosibles(q, f).map(x => x.o.antojo);
-    c(ofrecidas.indexOf("pizza") === -1, "le ofrecen pizza a un celíaco");
-  });
+  // El chef no pregunta qué tenés ganas de comer: lo deduce. Quien
+  // contesta coherente con una cocina, sin nombrarla, la recibe.
+  persona("el del pan con la salsa", {
+    pelea: iDe("pelea", "salsa"), olor: iDe("olor", "manteca"), proteina: iDe("proteina", "queso")
+  }, (r, c) => c(["pastas","risottos"].indexOf(r.principal.categoria) !== -1, "no salió de la olla"));
+  persona("el del borde de la pizza", {
+    pelea: iDe("pelea", "borde"), olor: iDe("olor", "pan"), proteina: iDe("proteina", "queso")
+  }, (r, c) => c(r.principal.categoria === "horno", "no salió del horno"));
+  persona("el de la brasa", {
+    domingo: iDe("domingo", "fuego"), olor: iDe("olor", "brasa"), proteina: iDe("proteina", "carne")
+  }, (r, c) => c(r.principal.categoria === "parrilla", "no salió de la parrilla"));
+  persona("nadie pregunta qué tenés ganas de comer", {}, (r, c) =>
+    c(!PREGUNTAS.some(q => q.id === "antojo" || /ganas|pidiendo el cuerpo/i.test(q.texto)), "volvió la pregunta del antojo"));
   persona("el que no vuelve a comer pescado", {
     proteina: iDe("proteina", "pescado"), "nunca-mas": "el pescado, ni loco"
   }, (r, c) => {
@@ -453,11 +451,11 @@ function pruebasMotor(opciones){
       .forEach(p => c(p.proteina !== "pescado" && p.contiene.indexOf("pescado") === -1, `"${p.nombre}" es pescado`));
   });
   persona("el que nunca más comería ñoquis", {
-    antojo: PREGUNTAS.find(p => p.id === "antojo").opciones.findIndex(o => o.antojo === "pasta"),
+    domingo: iDe("domingo", "olla"), pelea: iDe("pelea", "salsa"),
     "nunca-mas": "Ñoquis"
   }, (r, c) => c(r.principal.id !== "noquis", "le dieron ñoquis"));
   persona("el que la quiere cocida del todo", {
-    antojo: 0, proteina: iDe("proteina", "carne"), coccion: iDe("coccion", "cocida")
+    domingo: iDe("domingo", "fuego"), proteina: iDe("proteina", "carne"), coccion: iDe("coccion", "cocida")
   }, (r, c) => c(SUFRE_COCIDO.indexOf(r.principal.id) === -1, "le dieron un corte que se pone duro bien cocido"));
 
   /* ══ 6. SECUENCIAS ════════════════════════════════════════════════ */
@@ -651,14 +649,11 @@ function pruebasMotor(opciones){
     if (!t.some(q => q.id === qid)) return false;
     resp[qid] = iDe(qid, texto); return true;
   };
-  // Las señales de costado se miden en quien no dijo qué tenía ganas de
-  // comer («sorprendeme»): con un antojo dicho de frente manda el antojo,
-  // que se prueba en «personas».
-  const iSorpresa = PREGUNTAS.find(q => q.id === "antojo").opciones.findIndex(o => !o.antojo);
-  const sinAntojo = f => (t, resp) => { if (!f(t, resp)) return false; resp.antojo = iSorpresa; return true; };
-  const carne = repartir(1500 * VUELTAS, sinAntojo(forzar("proteina", "carne")));
-  const brasa = repartir(1500 * VUELTAS, sinAntojo(forzar("olor", "brasa")));
-  const pan = repartir(1500 * VUELTAS, sinAntojo(forzar("olor", "pan")));
+  // Las señales de costado son lo único que dice la cocina: el chef no
+  // pregunta qué tenés ganas de comer.
+  const carne = repartir(1500 * VUELTAS, forzar("proteina", "carne"));
+  const brasa = repartir(1500 * VUELTAS, forzar("olor", "brasa"));
+  const pan = repartir(1500 * VUELTAS, forzar("olor", "pan"));
   dato(`carne → parrilla ${pct(carne.cat.parrilla)} · brasa → parrilla ${pct(brasa.cat.parrilla)} · pan → horno ${pct(pan.cat.horno)}`);
   ok((carne.cat.parrilla || 0) >= 0.30, `quien pide carne recibe parrilla el ${pct(carne.cat.parrilla)}`);
   ok((brasa.cat.parrilla || 0) >= 0.40, `quien elige el olor a brasa recibe parrilla el ${pct(brasa.cat.parrilla)}`);
