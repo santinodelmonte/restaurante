@@ -121,7 +121,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 - [ ] Mirar las que la herramienta marque: verticales recortadas y las de
       menos de 1.000 px.
 - [ ] Revisar que se vean bien en la carta, en el visor, en el veredicto, en
-      la tarjeta para compartir y en modo sol (prueba de humo servida por
+      la tarjeta del veredicto y en modo sol (prueba de humo servida por
       http incluida).
 - [ ] Faltan fotos de los platos nuevos que no estaban en la sesión
       (milanesas, burgers, chivitos, pastas, risottos, ensaladas,
@@ -136,7 +136,7 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       cocina a fuego. El texto de la carta, en el mismo tono.
 - [ ] Validar con el local la personalidad nueva de Don Bo y si prefieren
       que trate de «usted» en vez de tutear.
-- [ ] Rediseñar la tarjeta para compartir junto con Aura.
+- [ ] Rediseñar la tarjeta del veredicto junto con Aura.
 - [ ] Diseñar el QR con arte propio para mesa, vidriera y bio de Instagram.
 
 ## 5. Puesta en producción
@@ -145,10 +145,8 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
 - [ ] Contratar el hosting, el certificado de seguridad y los respaldos.
 - [ ] Incrustar las fuentes de Google en el archivo para no depender de
       internet.
-- [ ] Publicar y correr `docs/humo.js` contra la URL real, para confirmar que
-      la tarjeta sale con la foto.
+- [ ] Publicar y correr `docs/humo.js` contra la URL real.
 - [ ] Probar en celulares reales, iOS y Android:
-  - compartir la imagen a Instagram;
   - sonido, vibración y voz de Tito;
   - modo sol y carta hablada;
   - modo claro y oscuro;

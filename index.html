@@ -471,7 +471,7 @@ button{ font:inherit; color:inherit; }
 :root[data-sol="1"] .buscador input{ border-color:var(--marino); }
 :root[data-sol="1"] .barra-top{ background:#FFFFFF; border-bottom-width:2px; border-bottom-color:var(--marino); }
 
-/* ── LA TARJETA PARA COMPARTIR ───────────────────────────────────── */
+/* ── LA TARJETA DEL VEREDICTO ───────────────────────────────────── */
 .tarjeta{
   margin-top:26px; border-radius:var(--r-lg); overflow:hidden; position:relative;
   background:var(--papel); color:var(--marino);
@@ -496,8 +496,6 @@ button{ font:inherit; color:inherit; }
   margin:14px 0 0; font-size:.68rem; font-weight:700; letter-spacing:.18em;
   text-transform:uppercase; color:var(--tinta-suave);
 }
-.tarjeta__acciones{ display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
-.tarjeta__tip{ font-size:.82rem; color:var(--tinta-clara); }
 
 /* ── ARMÁ LA MESA ─────────────────────────────────────────────────── */
 .cuantos{ display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:4px; }
@@ -6941,8 +6939,6 @@ function dibujarVeredicto(r, conReveal){
 
   $("#chef-volver").onclick = () => pantallaModo();
   $("#b-rehacer").addEventListener("click", pantallaModo);
-  $("#b-compartir").addEventListener("click", () => compartirTarjeta(r));
-  setTimeout(() => prepararTarjeta(r), 0);   // que esté lista antes del primer toque
   $$("[data-ir]", panel()).forEach(b => b.addEventListener("click", () => ir(b.dataset.ir)));
 
   $$(".punto__op", panel()).forEach(b => b.addEventListener("click", () => {
@@ -7310,7 +7306,7 @@ function lineaAlternativa(p, r, usadas){
 }
 
 /* ── LA TARJETA ───────────────────────────────────────────────────────
-   Pensada para que le saquen captura, o para compartirla como imagen. La
+   Pensada para que le saquen captura y la suban. La
    gente sube lo que come igual: esto es la foto del plato con la marca
    puesta, el nombre y una frase dDon Bo —lo mismo que iba a subir, pero
    que además dice de dónde salió—.                                    */
@@ -7330,11 +7326,7 @@ function tarjetaHTML(r){
       <p class="tarjeta__frase">${esc(frasePostal(r))}</p>
       <p class="tarjeta__pie">BO · FOMENTO — Estamos en la playa</p>
     </div>
-  </section>
-  <div class="tarjeta__acciones">
-    <button class="btn btn--sol btn--chico" id="b-compartir">Compartir la imagen</button>
-    <span class="tarjeta__tip" id="tarjeta-tip">se comparte como foto, lista para subir</span>
-  </div>`;
+  </section>`;
 }
 
 /* La frase de la tarjeta es corta a propósito: tiene que leerse en una
@@ -7343,238 +7335,6 @@ function frasePostal(r){
   if (r.entrada) return `Para empezar, ${r.entrada.nombre.toLowerCase()}. Lo demás, a su tiempo.`;
   const eco = elegirEcos(r.ecos, 1)[0];
   return eco ? "Me dijiste " + eco + ". Con eso, la elección fue clara." : "Recomendación del chef de la casa.";
-}
-
-/* ── LA TARJETA, CONVERTIDA EN IMAGEN ──────────────────────────────────
-   Compartir un texto no sirve para lo único que la gente hace con esto,
-   que es subirlo. Instagram no recibe texto: recibe una imagen. Así que
-   la tarjeta se vuelve a dibujar en un canvas de 1080 × 1350 —el vertical
-   que Instagram no recorta— y eso es lo que sale por el menú de compartir
-   del propio celular, donde Instagram aparece como una opción más.
-
-   No hay forma de publicar en Instagram desde una página web sin que la
-   persona pase por la app, y está bien que sea así. Lo que sí se puede es
-   dejarle la imagen hecha y que el paso que le queda sea elegir el ícono.
-
-   En la compu no hay menú de compartir con archivos: ahí se baja el
-   archivo, que es lo que esa persona iba a hacer igual.
-
-   Sale en JPEG y no en PNG: con una foto adentro, el PNG pesa cuatro
-   veces más y por el aire de un parador eso se nota.                 */
-const TARJETA_W = 1080, TARJETA_H = 1350;
-const OLAS_SVG =
-  "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='84' viewBox='0 0 240 84'>"
-  + "<g fill='none' stroke='#CBD9E3' stroke-width='1.5' stroke-linecap='round'>"
-  + "<path d='M0 8 Q30 3 60 8 T120 8 T180 8 T240 8'/><path d='M0 22 Q30 28 60 22 T120 22 T180 22 T240 22'/>"
-  + "<path d='M0 36 Q30 31 60 36 T120 36 T180 36 T240 36'/><path d='M0 50 Q30 57 60 50 T120 50 T180 50 T240 50'/>"
-  + "<path d='M0 64 Q30 59 60 64 T120 64 T180 64 T240 64'/><path d='M0 78 Q30 84 60 78 T120 78 T180 78 T240 78'/>"
-  + "</g></svg>";
-
-/* El mismo sello del sitio, suelto: adentro de una imagen no existe el
-   `<use>` que apunta al `<symbol>` de la página. */
-const SELLO_SVG =
-  "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'>"
-  + "<defs><path id='ar' d='M 50,50 m -37,0 a 37,37 0 1,1 74,0'/>"
-  + "<path id='ab' d='M 12,50 A 38,38 0 0,0 88,50'/></defs>"
-  + "<g fill='#1B3A57' stroke='none'>"
-  + "<circle cx='50' cy='50' r='48' fill='none' stroke='#1B3A57' stroke-width='2.4'/>"
-  + "<circle cx='50' cy='50' r='30' fill='none' stroke='#1B3A57' stroke-width='1.4'/>"
-  + "<text font-family='Archivo, Helvetica, Arial, sans-serif' font-size='9.5' font-weight='700' letter-spacing='1.6'>"
-  + "<textPath href='#ar' startOffset='50%' text-anchor='middle'>BO &#8226; FOMENTO</textPath></text>"
-  + "<text font-family='Archivo, Helvetica, Arial, sans-serif' font-size='7' font-weight='700' letter-spacing='.9'>"
-  + "<textPath href='#ab' startOffset='50%' text-anchor='middle'>ESTAMOS EN LA PLAYA</textPath></text>"
-  + "<text x='11' y='52' font-family='Archivo, Helvetica, Arial, sans-serif' font-size='5.5' font-weight='700' text-anchor='middle'>PF</text>"
-  + "<text x='89' y='52' font-family='Archivo, Helvetica, Arial, sans-serif' font-size='5.5' font-weight='700' text-anchor='middle'>UY</text>"
-  + "<circle cx='50' cy='42' r='8.5'/>"
-  + "<g fill='none' stroke='#1B3A57' stroke-width='3' stroke-linecap='round'>"
-  + "<path d='M32 55 q 6 -5 12 0 t 12 0 t 12 0'/><path d='M34 63 q 5.5 -5 11 0 t 11 0 t 11 0'/></g>"
-  + "</g></svg>";
-
-const svgURL = txt => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt);
-
-function cargarImagen(src){
-  return new Promise((ok, mal) => {
-    const im = new Image();
-    im.onload  = () => ok(im);
-    im.onerror = () => mal(new Error("no carga: " + src));
-    im.src = src;
-  });
-}
-
-/* Corta el texto en líneas que entren en `ancho`, con la fuente que ya
-   esté puesta en el contexto. */
-function partirLineas(ctx, txt, ancho){
-  const lineas = [];
-  let linea = "";
-  /* Corta sólo en espacios comunes: el espacio duro es justamente lo que
-     se usa para que «· jugoso» no quede colgando al final de un renglón. */
-  String(txt).trim().split(/ +/).forEach(w => {
-    const prueba = linea ? linea + " " + w : w;
-    if (linea && ctx.measureText(prueba).width > ancho){ lineas.push(linea); linea = w; }
-    else linea = prueba;
-  });
-  if (linea) lineas.push(linea);
-  return lineas;
-}
-
-/* El nombre del plato se achica hasta entrar en dos líneas: "Costillas de
-   cerdo ahumadas Kassler" no entra al mismo cuerpo que "Vacío". */
-function ajustarTitulo(ctx, txt, ancho, desde, hasta){
-  for (let px = desde; px >= hasta; px -= 4){
-    ctx.font = `400 ${px}px "Permanent Marker", "Archivo", system-ui, sans-serif`;
-    const l = partirLineas(ctx, txt, ancho);
-    if (l.length <= 2) return { px, lineas:l };
-  }
-  ctx.font = `400 ${hasta}px "Permanent Marker", "Archivo", system-ui, sans-serif`;
-  return { px:hasta, lineas:partirLineas(ctx, txt, ancho).slice(0, 2) };
-}
-
-async function tarjetaImagen(r, conFoto){
-  const c = document.createElement("canvas");
-  c.width = TARJETA_W; c.height = TARJETA_H;
-  const ctx = c.getContext("2d");
-
-  /* Sin esto la imagen sale con las tipografías de sistema aunque las de
-     Google ya estén cargadas en la pantalla de atrás. */
-  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
-
-  const F_SOBRE = '700 30px Archivo, Helvetica, Arial, sans-serif';
-  const F_FRASE = 'italic 400 46px Fraunces, Georgia, "Times New Roman", serif';
-  const F_PIE   = '700 26px Archivo, Helvetica, Arial, sans-serif';
-  const espaciar = px => { try { ctx.letterSpacing = px; } catch (e) {} };
-
-  /* Se mide todo antes de dibujar nada: el nombre de un plato puede
-     ocupar una línea o dos, y de eso depende si la foto entra entera o
-     hay que recortarle altura. Dibujar de arriba para abajo a ojo es lo
-     que hace que un título largo se monte sobre la línea de arriba. */
-  const sobre = ((S.nombre ? S.nombre : "Alguien") + ", según " + CHEF.nombre).toUpperCase();
-  espaciar("5px"); ctx.font = F_SOBRE;
-  const hSobre = 34 + 26;
-
-  const tit = ajustarTitulo(ctx,
-    nombreTarjeta(r).toUpperCase().replace(/ · /g, "\u00A0·\u00A0"),
-    TARJETA_W - 150, 82, 46);
-  const hTit = tit.lineas.length * tit.px * 1.18 + 26;
-
-  espaciar("0px"); ctx.font = F_FRASE;
-  const frase = partirLineas(ctx, frasePostal(r), TARJETA_W - 210);
-  const hFrase = frase.length * 66;
-
-  const hSello = 132 + 30;
-  const bloque = hSello + hSobre + hTit + hFrase;
-  const pisoPie = TARJETA_H - 118;          // de acá para abajo va el pie
-
-  /* La foto se lleva lo que sobra, hasta 16:10. Con un nombre de dos
-     líneas y una frase larga, cede altura en vez de empujar el texto
-     afuera de la imagen. */
-  let hFoto = 0;
-  if (conFoto){
-    hFoto = Math.min(Math.round(TARJETA_W * 10 / 16), pisoPie - bloque - 48);
-    if (hFoto < 360) hFoto = 0;             // una foto en franja no es una foto
-  }
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, TARJETA_W, TARJETA_H);
-  try {
-    const olas = await cargarImagen(svgURL(OLAS_SVG));
-    const pat = ctx.createPattern(olas, "repeat");
-    ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = pat;
-    ctx.fillRect(0, 0, TARJETA_W, TARJETA_H); ctx.restore();
-  } catch (e) { /* sin trama, la tarjeta sigue siendo la tarjeta */ }
-
-  if (hFoto){
-    const foto = await cargarImagen(fotoDe(r.principal));   // si no hay, tira y se reintenta sin foto
-    const k = Math.max(TARJETA_W / foto.width, hFoto / foto.height);
-    const w = foto.width * k, h = foto.height * k;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, 0, TARJETA_W, hFoto); ctx.clip();
-    ctx.drawImage(foto, (TARJETA_W - w) / 2, (hFoto - h) / 2, w, h);
-    ctx.restore();
-  }
-
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  let y = hFoto + Math.max(34, (pisoPie - hFoto - bloque) / 2);
-
-  const sello = await cargarImagen(svgURL(SELLO_SVG)).catch(() => null);
-  if (sello) ctx.drawImage(sello, (TARJETA_W - 132) / 2, y, 132, 132);
-  y += hSello;
-
-  ctx.fillStyle = "#4A6379";
-  espaciar("5px"); ctx.font = F_SOBRE;
-  ctx.fillText(sobre, TARJETA_W / 2, y);
-  y += hSobre;
-
-  ctx.fillStyle = "#1B3A57";
-  espaciar("0px");
-  ctx.font = `400 ${tit.px}px "Permanent Marker", "Archivo", system-ui, sans-serif`;
-  tit.lineas.forEach(l => { ctx.fillText(l, TARJETA_W / 2, y); y += tit.px * 1.18; });
-  y += 26;
-
-  ctx.font = F_FRASE;
-  frase.forEach(l => { ctx.fillText(l, TARJETA_W / 2, y); y += 66; });
-
-  ctx.fillStyle = "#4A6379";
-  ctx.font = F_PIE;
-  espaciar("5px");
-  ctx.fillText("BO · FOMENTO — ESTAMOS EN LA PLAYA", TARJETA_W / 2, TARJETA_H - 96);
-
-  return await new Promise((ok, mal) => {
-    /* Un canvas con una foto traída de `file://` queda manchado y esto
-       tira SecurityError. Por eso el que llama reintenta sin la foto. */
-    try { c.toBlob(b => b ? ok(b) : mal(new Error("sin blob")), "image/jpeg", .92); }
-    catch (e) { mal(e); }
-  });
-}
-
-/* Se arma apenas se pinta el veredicto y queda guardada: cuando la
-   persona toca "compartir", el menú del celular tiene que abrirse en el
-   acto o el navegador lo considera un pop-up y lo bloquea. */
-let tarjetaHecha = { clave:null, promesa:null };
-
-function prepararTarjeta(r){
-  const clave = [r.principal.id, r.punto || "", S.nombre].join("|");
-  if (tarjetaHecha.clave === clave) return tarjetaHecha.promesa;
-  const promesa = tarjetaImagen(r, true)
-    .catch(() => tarjetaImagen(r, false))
-    .catch(() => null);
-  tarjetaHecha = { clave, promesa };
-  return promesa;
-}
-
-function bajarImagen(blob, nombre){
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = nombre;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
-}
-
-async function compartirTarjeta(r){
-  const btn = $("#b-compartir"), tip = $("#tarjeta-tip");
-  const texto = btn ? btn.textContent : "";
-  if (btn){ btn.disabled = true; btn.textContent = "Armando la imagen…"; }
-  try {
-    const blob = await prepararTarjeta(r);
-    if (!blob) throw new Error("no se pudo armar la imagen");
-    const archivo = new File([blob], "bo-fomento-" + r.principal.id + ".jpg", { type:"image/jpeg" });
-
-    if (navigator.share && navigator.canShare && navigator.canShare({ files:[archivo] })){
-      await navigator.share({ files:[archivo] });
-      return;
-    }
-    bajarImagen(blob, archivo.name);
-    if (tip) tip.textContent = "Te la guardé como imagen. Ya la podés subir.";
-  } catch (e) {
-    // cerró el menú del celular: no es un error que haya que mostrar
-    if (e && e.name === "AbortError") return;
-    /* Si la imagen no se pudo armar, el botón se va. Ofrecer compartir y
-       después no poder es peor que no ofrecerlo: la captura sigue ahí. */
-    if (btn) btn.hidden = true;
-    if (tip) tip.textContent = "Sacale una captura, que queda igual de bien.";
-  } finally {
-    if (btn && !btn.hidden){ btn.disabled = false; btn.textContent = texto; }
-  }
 }
 
 /* ── MODO SOL ─────────────────────────────────────────────────────────

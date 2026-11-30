@@ -285,7 +285,7 @@ vuelta a buscar cuánto sale—. La lupa aparece sólo sobre las fotos que
 existen: un afordance sobre una caja vacía es una promesa que no se cumple.
 
 Donde la foto sí va grande es en el veredicto del chef, que es una sola
-recomendación y no una lista, y en la tarjeta para compartir.
+recomendación y no una lista, y en la tarjeta del veredicto.
 
 Con el modo sol prendido las fotos se quedan; lo que cambia es que se les
 marca el borde, porque sobre blanco puro una foto clara se desarma.
@@ -328,26 +328,8 @@ el eco se muestra igual, sin la segunda mitad.
 el sello, el nombre —con el punto de la carne, si lo hubo— y una frase
 corta dDon Bo.
 
-El botón no comparte texto: **arma una imagen**. La tarjeta se vuelve a
-dibujar en un `canvas` de 1080 × 1350 —el vertical que Instagram no
-recorta— y eso es lo que sale por el menú de compartir del celular, donde
-Instagram es una opción más. Compartir texto no servía para lo único que la
-gente hace con esto, que es subirlo: Instagram no recibe texto, recibe una
-imagen. Publicar directo desde una página web, sin que la persona pase por
-la app, no se puede —ninguna web puede— y está bien que sea así; lo que sí
-se puede es dejarle la imagen hecha y que el paso que le queda sea elegir el
-ícono.
-
-En la compu no hay menú de compartir con archivos: ahí se baja el JPEG, que
-es lo que esa persona iba a hacer igual. Y si la imagen no se puede armar,
-el botón se esconde en vez de fallar: ofrecer compartir y después no poder
-es peor que no ofrecerlo.
-
-Un detalle del `canvas`: una foto traída de `file://` lo *mancha* y el
-navegador no deja exportarlo. Así que si el archivo se abre con doble clic,
-la imagen compartida sale sin la foto del plato —sello, nombre y frase, que
-es la tarjeta de antes—. Servido desde una URL, que es como va a estar el
-día que salga, sale completa. El reintento sin foto es automático.
+No tiene botón de compartir: está pensada para que le saquen captura, que
+es lo que la gente iba a hacer igual para subirla.
 
 **Modo sol.** Un botón sube el contraste a tope y agranda el texto para
 leer con el sol de frente, el problema número uno de una carta digital en
@@ -500,9 +482,8 @@ node docs/humo.js                       # sobre file://, como el doble clic
 node docs/humo.js http://localhost:8000/index.html
 ```
 
-Conviene correr las dos formas, porque no prueban lo mismo: con `file://` la
-foto mancha el canvas de la tarjeta y la imagen compartida sale sin ella, que
-es exactamente lo que pasa cuando la demo se abre con doble clic. Además del
+Conviene correr las dos formas: con `file://` es la demo abierta con doble
+clic, y servida por http es como va a estar publicada. Además del
 autotest del motor verifica que la foto que está aparezca, que la que no está
 no deje hueco, que el visor tome el foco y que el Escape cierre la foto sin
 llevarse la carta puesta.
