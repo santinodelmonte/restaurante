@@ -78,6 +78,14 @@ reunión de cambios), en pesos uruguayos con IVA incluido:
       años» se leen. Con personas simuladas coherentes, la cocina correcta
       pasó del 53% al 96% en el rápido. El destacado, si no sale de plato
       fuerte, va de alternativa.
+- [x] **Sin la pregunta del antojo:** «¿qué te está pidiendo el cuerpo?»
+      hacía todo demasiado fácil (pedías pasta y te daba pasta). La cocina
+      la deduce el chef: la proteína y una de las dos preguntas del fuego
+      (domingo o «qué no dejás pasar») van siempre, con opciones nuevas
+      para la olla y la sartén.
+- [x] **«Armando la imagen…» colgado:** todo lo que espera la tarjeta tiene
+      tope, y si compartir o descargar no andan la imagen se muestra para
+      guardarla con el dedo.
 - [x] **Carta:** letra nueva del chef (Fraunces), sin dictado de audio,
       pista de deslizar en «En la carta», ícono en la pestaña y el pie de
       precios sin la frase del viento.
