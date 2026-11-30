@@ -2383,46 +2383,15 @@ const PREGUNTAS = [
     ] },
 
 /* ══ LAS ANCLAS — van en todas las tandas ═══════════════════════════
-      Sin estas dos el chef adivinaba. Medido con personas simuladas que
-      saben lo que quieren y contestan con coherencia, la cocina correcta
-      salía en la mitad de los casos: la proteína entraba al azar en una
-      tanda de cada cuatro, y nada preguntaba qué tenía ganas de comer la
-      persona hoy, que es lo primero que pregunta un buen mozo. Las
-      sensoriales siguen, y ahora deciden adentro de esa cocina: qué
-      corte, qué pasta, qué pizza. `ancla:true` las saca de la rotación. */
-
-  { id:"antojo", tipo:"sabor", peso:"alto", grupo:"antojo", ancla:true, formato:"grilla", modos:["express","completo"],
-    texto:"Ahora mismo, ¿qué te está pidiendo el cuerpo?",
-    nota:"Lo primero que se te ocurra. Si no sabés, elijo yo.",
-    opciones:[
-      { texto:"Algo a las brasas", emo:"🔥", antojo:"parrilla", pesos:{ intensidad:+2, untuosidad:+1 },
-        eco:"que el cuerpo te pedía brasa", lleva:"así que lo tuyo sale de la parrilla", si:{ antojo:"parrilla" },
-        chiste:"Buena elección: la brasa es la especialidad de esta cocina." },
-      { texto:"Una pizza al horno de barro", emo:"🍕", antojo:"pizza", pesos:{ social:+2, untuosidad:+1 },
-        eco:"que tenías ganas de pizza", lleva:"así que fui al horno de barro, a las pizzas", si:{ antojo:"pizza" },
-        chiste:"Horno de barro bien caliente: borde crocante y masa en su punto." },
-      { texto:"Una pasta", emo:"🍝", antojo:"pasta", pesos:{ untuosidad:+1, intensidad:-1 },
-        eco:"que tenías ganas de pasta", lleva:"así que fui a las pastas", si:{ antojo:"pasta" },
-        chiste:"Muy bien. En una pasta manda la salsa, y de eso me ocupo yo." },
-      { texto:"Un risotto", emo:"🍚", antojo:"risotto", pesos:{ untuosidad:+3, aventura:+1 },
-        eco:"que tenías ganas de risotto", lleva:"así que fui a los risottos", si:{ antojo:"risotto" },
-        chiste:"Un risotto pide paciencia y el punto justo. Buena elección." },
-      { texto:"Algo al horno, bien casero", emo:"🥘", antojo:"horno", pesos:{ untuosidad:+2 },
-        eco:"que te pedía algo casero, de horno", lleva:"así que te llevo a los especiales del horno de barro", si:{ antojo:"horno" },
-        chiste:"Cocción lenta y gratinado: para eso está el horno de barro." },
-      { texto:"Una milanesa", emo:"🍋", antojo:"milanesa", pesos:{ untuosidad:+2, aventura:-1 },
-        eco:"que tenías ganas de milanesa", lleva:"así que fui a las milanesas", si:{ antojo:"milanesa" },
-        chiste:"Un clásico. Bien hecha y con limón al costado, no falla." },
-      { texto:"Burger, chivito o sándwich", emo:"🍔", antojo:"mano", pesos:{ untuosidad:+2, intensidad:+1, social:+1 },
-        eco:"que tenías ganas de algo para comer con la mano", lleva:"así que fui a lo que se agarra con las dos manos", si:{ antojo:"mano" },
-        chiste:"Bien. También eso merece estar bien hecho." },
-      { texto:"Algo fresco y liviano", emo:"🥗", antojo:"liviano", pesos:{ untuosidad:-3, acidez:+2 },
-        eco:"que tenías ganas de algo fresco y liviano", lleva:"así que no te propongo nada pesado", si:{ antojo:"liviano" },
-        chiste:"Con este calor, tiene todo el sentido." },
-      { texto:"Sorprendeme", emo:"🎲", pesos:{ aventura:+3 },
-        eco:"que te sorprendiera", lleva:"así que elegí yo, con todo lo demás que me dijiste",
-        chiste:"Eso es lo que más me gusta escuchar." }
-    ] },
+      La proteína, y una de las dos del fuego (domingo o «pelea», más
+      abajo). Sin ellas el chef adivinaba: la proteína entraba al azar en
+      una tanda de cada cuatro, y nada decía de qué cocina era la persona.
+      Lo que NO se pregunta es qué tiene ganas de comer: probamos una
+      grilla «¿qué te está pidiendo el cuerpo?» con pizza, pasta, risotto…
+      y el chef pasaba a ser un formulario. Contestás «pasta» y te
+      recomienda pasta: no hay nada que adivinar. La gracia es que lo
+      deduzca de cómo vivís la comida. `ancla:true` las saca de la
+      rotación; de las que comparten grupo entra una sola. */
 
 /* ══ LO DIRECTO — de comida, sin vueltas ════════════════════════════ */
 
@@ -2631,8 +2600,9 @@ const PREGUNTAS = [
   /* Las dos del fuego. Ninguna pregunta «¿horno o parrilla?»: preguntan
      dónde te parás en un almuerzo largo y qué te peleás en la mesa, que
      es lo mismo dicho de una manera que no se contesta para quedar bien.
-     Son del mismo grupo, así que nunca entran las dos en una tanda. */
-  { id:"domingo", tipo:"sabor", peso:"alto", grupo:"fuego", modos:["express","completo"],
+     Son anclas del mismo grupo: en cada tanda entra una de las dos,
+     siempre. Es lo que le dice al chef de qué cocina sos. */
+  { id:"domingo", tipo:"sabor", peso:"alto", grupo:"fuego", ancla:true, modos:["express","completo"],
     texto:"Un almuerzo largo de domingo. ¿Dónde te encontramos?",
     opciones:[
       { texto:"Al lado del fuego, con la pinza", emo:"🔥", fuego:"parrilla", pesos:{ intensidad:+2, untuosidad:+1 },
@@ -2644,12 +2614,15 @@ const PREGUNTAS = [
       { texto:"Revolviendo la olla", emo:"🥘", fuego:"olla", pesos:{ untuosidad:+2, intensidad:-1 },
         eco:"que en un almuerzo largo estás revolviendo la olla", lleva:"así que fui a la olla y no a la brasa", si:{ categoria:["pastas","risottos"] },
         chiste:"Cocina de cuchara y de tiempo. Buena señal." },
+      { texto:"En la cocina, friendo para todos", emo:"🍳", fuego:"sarten", pesos:{ untuosidad:+3, aventura:-1 },
+        eco:"que en un almuerzo largo estás en la cocina friendo para todos", lleva:"así que fui a la sartén y no a la brasa", si:{ categoria:["milanesas","burgers","chivitos"] },
+        chiste:"El que fríe siempre se queda con la mejor. Lo sé." },
       { texto:"En la mesa, picando lo que salga", emo:"🫒", pesos:{ social:+3, aventura:+1 },
         eco:"que en un almuerzo largo estás en la mesa picando", lleva:"por eso la mesa arranca con algo para compartir", si:{ hayEntrada:true },
         chiste:"Un buen lugar: todo termina llegando a la mesa." }
     ] },
 
-  { id:"pelea", tipo:"sabor", peso:"alto", grupo:"fuego", modos:["express","completo"],
+  { id:"pelea", tipo:"sabor", peso:"alto", grupo:"fuego", ancla:true, modos:["express","completo"],
     texto:"En la mesa, ¿qué es lo que nunca dejás pasar?",
     opciones:[
       { texto:"La puntita dorada del asado", emo:"🥩", fuego:"parrilla", pesos:{ intensidad:+3, untuosidad:+1 },
@@ -2663,7 +2636,10 @@ const PREGUNTAS = [
         chiste:"La costra es lo mejor del gratinado. Coincido." },
       { texto:"La última milanesa de la fuente", emo:"🍽️", fuego:"sarten", pesos:{ untuosidad:+2, aventura:-1 },
         eco:"que la última milanesa de la fuente es tuya", lleva:"así que fui a la sartén y no a la brasa", si:{ categoria:["milanesas","burgers","chivitos"] },
-        chiste:"Un clásico de cualquier mesa. Anotado." }
+        chiste:"Un clásico de cualquier mesa. Anotado." },
+      { texto:"El pan para la salsa que quedó en el plato", emo:"🥖", fuego:"olla", pesos:{ untuosidad:+2, intensidad:-1 },
+        eco:"que el pan para la salsa del plato no lo dejás pasar", lleva:"así que fui a la olla, donde la salsa manda", si:{ categoria:["pastas","risottos"] },
+        chiste:"Eso es saber comer. La salsa es la mitad del plato." }
     ] },
 
   { id:"frito-parrilla", tipo:"sabor", peso:"bajo", grupo:"coccion", modos:["express","completo"],
@@ -2896,15 +2872,27 @@ const MemoriaPreg = {
    Los filtros van siempre: son un contrato, no un juego. El resto sale
    del banco priorizando lo que la persona vio menos veces, y sin repetir
    grupo dentro de la misma tanda para que no caigan dos preguntas
-   parecidas juntas. Las anclas (el antojo y la proteína) van siempre,
-   como los filtros: son las que deciden la cocina, y dejarlas al azar
-   era dejar al azar la recomendación.                                */
+   parecidas juntas. Las anclas (la proteína y una de las dos del fuego)
+   van siempre, como los filtros: son las que orientan la cocina sin
+   preguntarla, y dejarlas al azar era dejar al azar la recomendación. */
 const LARGO = { express: 6, completo: 12 };
+
+/* Una por grupo: de las anclas que comparten grupo (domingo y «pelea»)
+   entra la que la persona vio menos veces, y entre iguales cualquiera. */
+function elegirAnclas(dePool){
+  const porGrupo = {};
+  PREGUNTAS.filter(p => p.ancla && p.tipo !== "filtro" && (!dePool || dePool(p))).forEach(p => {
+    (porGrupo[p.grupo] = porGrupo[p.grupo] || []).push(p);
+  });
+  return Object.keys(porGrupo).map(g => porGrupo[g]
+    .map(p => ({ p, v: MemoriaPreg.veces(p.id), r: Math.random() }))
+    .sort((a, b) => a.v - b.v || a.r - b.r)[0].p);
+}
 
 function armarTanda(modo){
   const dePool = p => p.modos.indexOf(modo) !== -1;
   const fijas  = PREGUNTAS.filter(p => p.tipo === "filtro" && dePool(p));
-  const anclas = PREGUNTAS.filter(p => p.ancla && p.tipo !== "filtro" && dePool(p));
+  const anclas = elegirAnclas(dePool);
   const cupo   = Math.max(0, (LARGO[modo] || 9) - fijas.length - anclas.length);
 
   // menos vistas primero; entre iguales, al azar de verdad (no con
@@ -2918,7 +2906,7 @@ function armarTanda(modo){
   // dos preguntas del mismo tema molesta bastante menos que reconocer
   // una pregunta idéntica a la de hace dos minutos.
   const reciente = new Set(MemoriaPreg.ultima());
-  const elegidas = [], grupos = new Set();
+  const elegidas = [], grupos = new Set(anclas.map(p => p.grupo));
   const meter = p => { elegidas.push(p); grupos.add(p.grupo); };
   const nuevo_ = p => elegidas.indexOf(p) === -1;
   const falta  = () => elegidas.length < cupo;
@@ -3061,7 +3049,7 @@ function perfilDe(p){
 function leerFiltros(respuestas, preguntas){
   const f = { requiere: [], excluyeContiene: [], blandos: [],
               ecos: [], afin: [], evita: [], alergias: [], prefBebida: null, fuego: {},
-              antojo: [], cocido: false, textoSuma: [], textoResta: [] };
+              cocido: false, textoSuma: [], textoResta: [] };
 
   /* Las afinidades no son filtros: no sacan un solo plato del pool. Son lo
      que hace que decir "carne roja" se note de verdad en el resultado sin
@@ -3075,7 +3063,6 @@ function leerFiltros(respuestas, preguntas){
       if (o.fuego) f.fuego[o.fuego] = (f.fuego[o.fuego] || 0) + 1;
       if (o.evita && o.evita.proteina) f.evita.push(o.evita.proteina);
       if (o.prefBebida) f.prefBebida = o.prefBebida;
-      if (o.antojo) f.antojo.push(o.antojo);
       if (o.cocido) f.cocido = true;
       if (o.lee === "suma")  f.textoSuma.push(...leerTexto(o.texto));
       if (o.lee === "resta") f.textoResta.push(...leerTexto(o.texto));
@@ -3134,11 +3121,6 @@ function opcionImposible(o, f){
   }
   if (o.prefBebida && f.excluyeContiene.indexOf("alcohol") !== -1 &&
       ["tinto","blanco","cerveza"].indexOf(o.prefBebida) !== -1) return true;
-  // Ofrecerle pizza a un celíaco y después no poder dársela es peor que
-  // no ofrecérsela: el antojo sólo se muestra si queda algún plato que lo
-  // cumpla con los filtros que ya marcó.
-  if (o.antojo && !MENU.some(p => tipoDe(p) === "principal" && !empieza(p) &&
-                                  antojoCumple(o.antojo, p) && pasaFiltrosDuros(p, f))) return true;
   return false;
 }
 
@@ -3242,40 +3224,11 @@ const FUEGO_DE = {
   pastas:["olla"], risottos:["olla"]
 };
 
-/* ── EL ANTOJO ────────────────────────────────────────────────────────
-   Lo que la persona dijo que tiene ganas de comer hoy. Es la señal más
-   fuerte del motor después de los filtros, porque es la única que la
-   persona dijo con todas las letras: no sacan a nadie del pool —si los
-   filtros vacían esa cocina, gana lo más parecido—, pero entre un plato
-   que cumple el antojo y uno que no, gana el que cumple. Adentro de la
-   cocina deciden la proteína y el resto de las respuestas.
-
-   Las cocinas se definen por lo que la persona entiende, no por cómo la
-   carta imprime las categorías: «horno de barro» en la carta es pizzas,
-   sándwiches y especiales, y quien pide una pizza no pide un pastel. */
-const ANTOJO_DE = {
-  parrilla: p => p.categoria === "parrilla",
-  pizza:    p => p.categoria === "horno" && p.sub === "Pizzas",
-  pasta:    p => p.categoria === "pastas",
-  risotto:  p => p.categoria === "risottos",
-  horno:    p => p.categoria === "horno" && p.sub === "Especiales del horno",
-  milanesa: p => p.categoria === "milanesas",
-  mano:     p => p.categoria === "burgers" || p.categoria === "chivitos" ||
-                 (p.categoria === "horno" && p.sub === "Sándwiches"),
-  liviano:  p => p.categoria === "ensaladas" ||
-                 ["salmon","muslo-pollo","raviolones-veganos"].indexOf(p.id) !== -1
-};
-const antojoCumple = (clave, p) => !!(ANTOJO_DE[clave] && ANTOJO_DE[clave](p));
-const ANTOJO_PESO = 0.50;
-/* Lo que pidió esquivar le gana al antojo: quien pide milanesa y escribió
-   que nunca más comería milanesa no recibe milanesa. */
+/* Lo que la persona pidió esquivar —una proteína con «prefiero que no»,
+   o lo que escribió que no volvería a comer— no se le ofrece ni de
+   alternativa ni de destacado. */
 const esquiva = (p, f) => (f.evita || []).indexOf(p.proteina) !== -1 ||
                           nombraTexto(f.textoResta || [], p);
-function poolAntojo(pool, f){
-  if (!f.antojo || !f.antojo.length) return pool;
-  const cumple = pool.filter(p => f.antojo.some(k => antojoCumple(k, p)) && !esquiva(p, f));
-  return cumple.length ? cumple : pool;
-}
 
 /* ── LO QUE LA PERSONA ESCRIBIÓ ───────────────────────────────────────
    Devuelve qué platos nombra un texto libre, como una lista de pruebas.
@@ -3394,19 +3347,12 @@ function puntuar(plato, v, f, opts){
   // olor que le da hambre, el ruido de cocina que le gusta, dónde se para
   // en un almuerzo largo. Cada señal suma un poco a los platos de esa
   // cocina; dos o tres señales para el mismo lado ya se notan en el
-  // veredicto, una sola suelta no da vuelta nada.
-  //
-  // Si la persona ya dijo qué tiene ganas de comer, estas señales valen
-  // la mitad: son la misma pregunta hecha de costado, y no pueden ganarle
-  // a la respuesta de frente.
-  const hayAntojo = f.antojo && f.antojo.length;
+  // veredicto, una sola suelta no da vuelta nada. Es lo único que dice
+  // la cocina: el chef no pregunta qué tenés ganas de comer.
   if (!opts.sinAfin && f.fuego){
     const senales = (FUEGO_DE[plato.categoria] || []).reduce((a, k) => a + (f.fuego[k] || 0), 0);
-    if (senales) s += Math.min(hayAntojo ? 0.15 : 0.30, (hayAntojo ? 0.065 : 0.13) * senales);
+    if (senales) s += Math.min(0.30, 0.13 * senales);
   }
-
-  // El antojo: lo que la persona dijo que tiene ganas de comer hoy.
-  if (!opts.sinAfin && hayAntojo && f.antojo.some(k => antojoCumple(k, plato))) s += ANTOJO_PESO;
 
   // «Cocida del todo»: un corte magro o de fibra larga bien cocido queda
   // duro. Antes el chef lo decía recién después de recomendarlo; si la
@@ -3952,13 +3898,7 @@ function recomendar(respuestas, preguntas, opciones){
   // promedio sale cerca del 5, cualquier plato con un poco de dulce
   // —boniato, miel, ananá— quedaba más cerca de todo el mundo y ganaba
   // de más. El dulce de una persona habla del postre, no del plato fuerte.
-  // El antojo es un contrato blando: si queda algún plato que lo cumpla y
-  // que la persona no haya pedido esquivar, el plato fuerte sale de ahí.
-  // Con puntaje solo, un «vengo a picar» más un «me quedo con el pollo»
-  // sumaban más que el antojo, y al que pidió pizza le llegaba una
-  // milanesa. Las alternativas siguen saliendo de toda la carta.
-  const poolElegir = poolAntojo(poolPrincipal, f);
-  const rankPrincipal = ordenar(poolElegir, v, f, rnd,
+  const rankPrincipal = ordenar(poolPrincipal, v, f, rnd,
     { pesosEje:{ acidez:0.5, dulce:0.3 }, destacado: destacadoDe() });
   const principal     = rankPrincipal[0].plato;
 
@@ -3992,10 +3932,10 @@ function recomendar(respuestas, preguntas, opciones){
             || resto.find(sirve);
   if (otra) alternativas.push(otra.plato);
 
-  // El destacado de la semana. Si la persona dijo qué tenía ganas de
-  // comer, el destacado no le gana —sería no haberla escuchado—, pero
-  // tampoco desaparece: va de segunda alternativa, que es donde un mozo
-  // diría «y esta semana tenemos…». Nunca algo que la persona pidió
+  // El destacado de la semana. Si las respuestas llevaron a otra cocina,
+  // el destacado no le gana —sería no haberla escuchado—, pero tampoco
+  // desaparece: va de segunda alternativa, que es donde un mozo diría
+  // «y esta semana tenemos…». Nunca algo que la persona pidió
   // esquivar, ni una variante de lo que ya está en la mesa.
   const dest = destacadoDe();
   if (dest && principal.categoria !== dest && !alternativas.some(a => a.categoria === dest)){
@@ -4241,7 +4181,7 @@ function prioridadEco(e){
   // Lo que más dice de un paladar va primero. Lo que la persona escribió
   // con sus palabras va antes que todo, y los filtros al final porque
   // saber que alguien no come gluten no cuenta nada sobre cómo come.
-  const orden = ["antojo","proteina","olor","domingo","pelea","coccion","queso-hasta-donde","entrada-como",
+  const orden = ["proteina","olor","domingo","pelea","coccion","queso-hasta-donde","entrada-como",
                  "salsa","textura","lugar-nuevo","mano","frito-parrilla",
                  "con-quien","guarnicion","limon","ajo-cebolla",
                  "pan","postre-si-no","restricciones","hambre"];
@@ -5014,14 +4954,14 @@ function recomendarMesa(comensales, ninos){
 }
 
 /* Las tres preguntas que contesta cada uno cuando le toca el celular:
-   las restricciones (que no se negocian) y las dos anclas, el antojo y
-   la proteína. Antes eran dos de sabor al azar, distintas para cada
-   comensal, y a uno le tocaba «¿con quién estás comiendo?» —que en una
-   mesa ya se sabe— y nada que dijera qué quería comer. Son tres
+   las restricciones (que no se negocian) y las anclas: la proteína y
+   una de las dos del fuego. Antes eran dos de sabor al azar, distintas
+   para cada comensal, y a uno le tocaba «¿con quién estás comiendo?»
+   —que en una mesa ya se sabe— y nada que orientara el plato. Son tres
    preguntas por persona: tienen que ser las que deciden el plato. */
 function tandaComensal(indice){
   const restr = PREGUNTAS.find(p => p.id === "restricciones");
-  return [restr].concat(PREGUNTAS.filter(p => p.ancla && p.tipo !== "filtro"));
+  return [restr].concat(elegirAnclas());
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -7029,7 +6969,6 @@ function llevaVale(e, r){
   if (g.entradaProteinaNo && r.entrada && r.entrada.proteina === g.entradaProteinaNo) return false;
   const pr = r.principal;
   if (g.proteina && [].concat(g.proteina).indexOf(pr.proteina) === -1) return false;
-  if (g.antojo && !antojoCumple(g.antojo, pr)) return false;
   if (g.aguantaCocido && SUFRE_COCIDO.indexOf(pr.id) !== -1) return false;
   if (g.untuosidadMin && pr.ejes.untuosidad < g.untuosidadMin) return false;
   if (g.intensidadMin && pr.ejes.intensidad < g.intensidadMin) return false;
@@ -7963,17 +7902,14 @@ function bofoTest(){
   // La misma gente, contestando al azar, salvo que donde hay una opción
   // que dice para qué fuego va, elige ésa. Comparado con no forzar nada,
   // la cocina de esas señales tiene que ganar terreno de verdad. Se mide
-  // con quien dijo «sorprendeme»: con un antojo dicho de frente, manda
-  // el antojo, y eso se prueba aparte.
-  const pAntojo = PREGUNTAS.find(q => q.id === "antojo");
-  const iSorpresa = pAntojo.opciones.findIndex(o => !o.antojo);
+  // como la gente: a veces contesta otra cosa.
   const reparto = fuego => {
     const cuenta = {}; const N = 240;
     for (let i = 0; i < N; i++){
       const t = armarTanda(i % 2 ? "express" : "completo");
       const resp = {};
       t.forEach(q => {
-        resp[q.id] = q.id === pReq.id ? [iTodo] : q.id === "antojo" ? iSorpresa : respuestaAlAzar(q);
+        resp[q.id] = q.id === pReq.id ? [iTodo] : respuestaAlAzar(q);
         if (fuego && q.opciones && !q.multiple){
           const k = q.opciones.findIndex(o => o.fuego === fuego);
           if (k !== -1) resp[q.id] = k;
@@ -7993,24 +7929,22 @@ function bofoTest(){
   chequear(!PREGUNTAS.some(q => /horno/i.test(q.texto) && /parrilla/i.test(q.texto)),
     "hay una pregunta que pregunta horno o parrilla de frente");
 
-  // ── el antojo manda: lo que la persona dijo de frente, sale ──
-  // Gente al azar en todo lo demás, que dijo qué tenía ganas de comer.
-  // Si los filtros dejan un plato que lo cumple, el plato lo cumple.
-  pAntojo.opciones.forEach((o, k) => {
-    if (!o.antojo) return;
-    let n = 0, si = 0;
-    for (let i = 0; i < 120; i++){
-      const t = armarTanda(i % 2 ? "express" : "completo");
-      const resp = {};
-      t.forEach(q => { resp[q.id] = q.id === pReq.id ? [iTodo] : q.id === "antojo" ? k : respuestaAlAzar(q); });
-      // si lo que pidió choca con lo que pidió esquivar, gana lo segundo
-      const fR = leerFiltros(resp, t);
-      if (!MENU.some(p => tipoDe(p) === "principal" && !empieza(p) && antojoCumple(o.antojo, p) &&
-                          pasaFiltrosDuros(p, fR) && !esquiva(p, fR))) continue;
-      n++; if (antojoCumple(o.antojo, recomendar(resp, t).principal)) si++;
-    }
-    chequear(si === n && n > 60, `el que tenía ganas de «${o.texto}» lo recibió ${si} de ${n} veces`);
-  });
+  // la olla y la sartén también se tienen que notar: sin la pregunta
+  // del antojo, una pasta o una milanesa sólo salen si las señales llegan
+  const rOlla = reparto("olla"), rSarten = reparto("sarten");
+  const de = (r, cats) => cats.reduce((a, c) => a + (r[c] || 0), 0);
+  chequear(de(rOlla, ["pastas","risottos"]) >= de(rNadie, ["pastas","risottos"]) + 0.15,
+    `las señales de olla casi no se notan: ${Math.round(100 * de(rNadie, ["pastas","risottos"]))}% → ${Math.round(100 * de(rOlla, ["pastas","risottos"]))}%`);
+  chequear(de(rSarten, ["milanesas","burgers","chivitos"]) >= de(rNadie, ["milanesas","burgers","chivitos"]) + 0.15,
+    `las señales de sartén casi no se notan: ${Math.round(100 * de(rNadie, ["milanesas","burgers","chivitos"]))}% → ${Math.round(100 * de(rSarten, ["milanesas","burgers","chivitos"]))}%`);
+  // en cada tanda hay una pregunta que dice de qué fuego sos, sin decirlo
+  for (let i = 0; i < 40; i++){
+    const t = armarTanda(i % 2 ? "express" : "completo");
+    chequear(t.filter(q => q.grupo === "fuego").length === 1, `la tanda ${i} no trae exactamente una pregunta del fuego`);
+  }
+  // y ninguna pregunta qué tenés ganas de comer: eso es lo que el chef adivina
+  chequear(!PREGUNTAS.some(q => /ganas|pidiendo el cuerpo|qu[eé] (quer[eé]s|te gustar[ií]a) comer/i.test(q.texto)),
+    "hay una pregunta que pregunta de frente qué tenés ganas de comer");
   chequear(PREGUNTAS.filter(q => q.ancla).every(q => q.modos.indexOf("express") !== -1),
     "un ancla que no entra en el modo rápido");
 
