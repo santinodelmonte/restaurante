@@ -8,9 +8,8 @@
        node docs/humo.js                       # sobre file://, como el doble clic
        node docs/humo.js http://localhost:8000/index.html
 
-   Las dos formas importan y no prueban lo mismo: con `file://` el canvas
-   de la tarjeta queda manchado por la foto y la imagen sale sin ella. Es
-   el caso de la demo abierta con doble clic, así que se verifica.     */
+   Conviene correr las dos: con `file://` es la demo abierta con doble
+   clic, y servida por http es como va a estar publicada.             */
 
 const puppeteer = require("puppeteer-core");
 const path = require("path");
@@ -19,7 +18,6 @@ const CHROMIUM = process.env.CHROMIUM
   || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
 const BASE = process.argv[2]
   || "file://" + path.resolve(__dirname, "..", "index.html");
-const esArchivo = BASE.indexOf("file://") === 0;
 
 (async () => {
   const fallas = [];
@@ -69,20 +67,7 @@ const esArchivo = BASE.indexOf("file://") === 0;
   if (!await pag.evaluate(() => !document.querySelector("#visor") && S.vista === "carta"))
     fallas.push("Escape no cierra el visor, o además se va de la carta");
 
-  // 4 · la tarjeta como imagen, con foto y sin ella
-  const png = await pag.evaluate(async () => {
-    const r = { principal: MENU.find(p => p.id === "asado-ternera"), entrada: null, ecos: [], punto: "jugoso" };
-    const medir = async con => {
-      try { return (await tarjetaImagen(r, con)).size; } catch (e) { return "ERROR " + e.name; }
-    };
-    return { conFoto: await medir(true), sinFoto: await medir(false) };
-  });
-  console.log("tarjeta compartible:", JSON.stringify(png));
-  if (typeof png.sinFoto !== "number") fallas.push("la tarjeta no se pudo armar ni sin foto");
-  if (!esArchivo && typeof png.conFoto !== "number") fallas.push("servida por http, la tarjeta tendría que salir con la foto");
-  if (esArchivo && png.conFoto !== "ERROR SecurityError") console.log("  (desde file:// se esperaba el canvas manchado)");
-
-  // 5 · corridas enteras del chef, hasta el veredicto. Se repite hasta
+  // 4 · corridas enteras del chef, hasta el veredicto. Se repite hasta
   //     que salga un plato que pida vino, para probar «¿Qué tomás con
   //     esto?» en pantalla: es una pregunta que aparece después del
   //     veredicto y el autotest del motor no la ve.

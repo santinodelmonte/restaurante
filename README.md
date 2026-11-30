@@ -32,9 +32,8 @@ cocina por vez y la vaya cambiando. `DESTACADOS` dice el orden (risottos,
 parrilla, pastas), cuántas semanas dura cada turno (2) y desde qué lunes
 arranca. La cocina del turno gana un empujón chico al elegir el plato
 fuerte, sin pasar por arriba de un filtro ni de quien pidió otra cosa con
-todas las letras. Desde que el chef pregunta el antojo, casi todo el mundo
-pide algo con todas las letras, así que el destacado se muestra donde un
-mozo lo diría: si no salió de plato fuerte, va de segunda alternativa,
+todas las letras. Como las respuestas casi siempre llevan a alguna cocina,
+el destacado se muestra donde un mozo lo diría: si no salió de plato fuerte, va de segunda alternativa,
 con «esta semana es el destacado de la casa». Medido con gente al azar,
 el destacado pasa a verse en el 100% de los veredictos (antes de ser
 destacado, los risottos se veían en el 17%). Nunca va algo que la persona
@@ -54,24 +53,25 @@ no es casualidad: una entrada que aparece abajo, al lado del postre, no se
 pide.
 
 No es un test que se hace una vez. Cada tanda abre con los dos filtros y
-las dos **anclas** —qué te está pidiendo el cuerpo y con qué te quedás si
-tenés que elegir una sola cosa—, y el resto sale de un banco de 20
-preguntas rotativas, priorizando las que la persona vio menos veces: dos
+las dos **anclas** —con qué te quedás si tenés que elegir una sola cosa, y
+una de las dos del fuego (el almuerzo de domingo o qué no dejás pasar en la
+mesa)—, y el resto sale de un banco de 18 preguntas rotativas, priorizando las que la persona vio menos veces: dos
 corridas seguidas no repiten ninguna rotativa. El rápido son 6 preguntas
 (filtros, anclas y dos más); el completo, 12. La rotación se guarda en el
 celular.
 
 **Las anclas, y por qué.** Antes todo rotaba, también la pregunta de la
-proteína, y nada preguntaba qué tenía ganas de comer la persona hoy. Lo
-medimos con personas simuladas que quieren un plato concreto y contestan
-con coherencia (con algo de ruido, como la gente): en el rápido les tocaba
-la cocina que querían el 53% de las veces, y la proteína el 57%. Con las
-anclas, 96% y 92%. El antojo es una grilla de nueve: brasas, pizza, pasta,
-risotto, algo casero de horno, milanesa, burger/chivito/sándwich, algo
-fresco y liviano, o «sorprendeme». Si queda algún plato que lo cumpla, el
-plato fuerte sale de ahí (`poolAntojo`); lo único que le gana es lo que la
-persona pidió esquivar. Las opciones que los filtros dejan sin platos no
-se muestran: a un celíaco no se le ofrece pizza.
+proteína, y en una tanda de cada cuatro no entraba nada que dijera de qué
+cocina era la persona. Ahora van siempre la proteína y una de las dos del
+fuego.
+
+**Lo que el chef no pregunta: qué tenés ganas de comer.** Hubo una versión
+con una grilla «¿qué te está pidiendo el cuerpo?» (brasas, pizza, pasta,
+risotto, milanesa…) y el plato fuerte salía de ahí. Acertaba más, pero
+mataba la gracia: contestabas «pasta» y te recomendaba pastas. Se sacó. La cocina la deduce el chef de cómo vivís la comida —el
+olor que te abre el apetito, dónde te encontramos en un almuerzo de
+domingo, qué no dejás pasar en la mesa— y el autotest falla si vuelve a
+aparecer una pregunta que pregunte de frente qué tenés ganas de comer.
 
 Hay cinco formatos: botones, grilla de opciones, deslizador con el chef
 comentando mientras arrastrás, una ronda de pares, y campos para escribir.
@@ -160,20 +160,17 @@ y, si el corte sufre en ese punto, lo dice antes y ofrece el cambio —otro
 corte de la misma carne que aguante el punto, si lo hay—. No lo cambia
 solo: el que decide qué come es el que se lo va a comer.
 
-**Horno, parrilla, olla o sartén, también de costado.** La pregunta del
-antojo lo pregunta de frente, pero como un mozo —«¿qué te está pidiendo
-el cuerpo?»— y no como «¿horno o parrilla?», que se contesta para quedar
-bien. Además, algunas opciones sensoriales dicen para qué fuego va la persona
+**Horno, parrilla, olla o sartén, de costado.** Nada pregunta «¿horno o
+parrilla?», que se contesta para quedar bien. Algunas opciones sensoriales dicen para qué fuego va la persona
 (`fuego:"parrilla"`, `"horno"`, `"olla"`, `"sarten"`): el olor a brasa o a
 pan recién hecho, la carne cayendo a la parrilla, lo que hace famoso al
 lugar. Dos preguntas lo miden sin nombrarlo —dónde te encontramos en un
-almuerzo largo de domingo, y qué no dejás pasar en la mesa— y son del mismo
-grupo, así que nunca entran juntas. Cada señal suma un poco a los platos
+almuerzo largo de domingo, y qué no dejás pasar en la mesa—: son anclas del
+mismo grupo, así que en cada tanda entra exactamente una. Entre las dos
+cubren la parrilla, el horno, la olla (el pan para la salsa que quedó en el
+plato) y la sartén (friendo para todos, la última milanesa). Cada señal suma un poco a los platos
 de esa cocina (`FUEGO_DE`), y el veredicto lo cita sólo si el plato salió
-de ahí: «por eso te llevo al horno de barro y no a la parrilla». Con un
-antojo dicho de frente valen la mitad: son la misma pregunta hecha de
-costado y no le pueden ganar a la respuesta directa. Con «sorprendeme»
-valen enteras.
+de ahí: «por eso te llevo al horno de barro y no a la parrilla».
 
 **El vino.** La carta real del local: 65 etiquetas, de $260 la copa de la
 casa a $8.400 el Cru d'Exception. Marida de verdad: mira cuerpo, tanino y
@@ -285,7 +282,7 @@ vuelta a buscar cuánto sale—. La lupa aparece sólo sobre las fotos que
 existen: un afordance sobre una caja vacía es una promesa que no se cumple.
 
 Donde la foto sí va grande es en el veredicto del chef, que es una sola
-recomendación y no una lista, y en la tarjeta para compartir.
+recomendación y no una lista, y en la tarjeta del veredicto.
 
 Con el modo sol prendido las fotos se quedan; lo que cambia es que se les
 marca el borde, porque sobre blanco puro una foto clara se desarma.
@@ -328,26 +325,8 @@ el eco se muestra igual, sin la segunda mitad.
 el sello, el nombre —con el punto de la carne, si lo hubo— y una frase
 corta dDon Bo.
 
-El botón no comparte texto: **arma una imagen**. La tarjeta se vuelve a
-dibujar en un `canvas` de 1080 × 1350 —el vertical que Instagram no
-recorta— y eso es lo que sale por el menú de compartir del celular, donde
-Instagram es una opción más. Compartir texto no servía para lo único que la
-gente hace con esto, que es subirlo: Instagram no recibe texto, recibe una
-imagen. Publicar directo desde una página web, sin que la persona pase por
-la app, no se puede —ninguna web puede— y está bien que sea así; lo que sí
-se puede es dejarle la imagen hecha y que el paso que le queda sea elegir el
-ícono.
-
-En la compu no hay menú de compartir con archivos: ahí se baja el JPEG, que
-es lo que esa persona iba a hacer igual. Y si la imagen no se puede armar,
-el botón se esconde en vez de fallar: ofrecer compartir y después no poder
-es peor que no ofrecerlo.
-
-Un detalle del `canvas`: una foto traída de `file://` lo *mancha* y el
-navegador no deja exportarlo. Así que si el archivo se abre con doble clic,
-la imagen compartida sale sin la foto del plato —sello, nombre y frase, que
-es la tarjeta de antes—. Servido desde una URL, que es como va a estar el
-día que salga, sale completa. El reintento sin foto es automático.
+No tiene botón de compartir: está pensada para que le saquen captura, que
+es lo que la gente iba a hacer igual para subirla.
 
 **Modo sol.** Un botón sube el contraste a tope y agranda el texto para
 leer con el sol de frente, el problema número uno de una carta digital en
@@ -404,9 +383,9 @@ aunque la carta lo imprima bajo parrilla.
    así que el precio no influye en la recomendación.
 3. Las respuestas de sabor arman el vector del usuario.
 4. Cada plato se puntúa por distancia euclidiana invertida contra ese vector.
-5. El antojo («una pizza», «algo a las brasas») decide la cocina: si queda
-   algún plato que lo cumpla y que la persona no pidió esquivar, el plato
-   fuerte sale de ahí (`ANTOJO_DE`, `poolAntojo`).
+5. Las señales de fuego (`FUEGO_DE`) empujan hacia una cocina sin sacar a
+   nadie del pool: es lo único que la orienta, porque el chef no pregunta
+   qué tenés ganas de comer.
 6. Las afinidades declaradas ("me quedo con la carne") suman sin sacar a
    nadie del pool: es lo que hace que decirlo se note en el resultado.
    Pescado y mariscos cuentan como el mismo pedido. Su espejo, `evita`,
@@ -500,9 +479,8 @@ node docs/humo.js                       # sobre file://, como el doble clic
 node docs/humo.js http://localhost:8000/index.html
 ```
 
-Conviene correr las dos formas, porque no prueban lo mismo: con `file://` la
-foto mancha el canvas de la tarjeta y la imagen compartida sale sin ella, que
-es exactamente lo que pasa cuando la demo se abre con doble clic. Además del
+Conviene correr las dos formas: con `file://` es la demo abierta con doble
+clic, y servida por http es como va a estar publicada. Además del
 autotest del motor verifica que la foto que está aparezca, que la que no está
 no deje hueco, que el visor tome el foco y que el Escape cierre la foto sin
 llevarse la carta puesta.
